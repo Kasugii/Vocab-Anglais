@@ -1,0 +1,1848 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>英語 VOCAB · MANGA STUDY</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+JP:wght@400;700;900&family=JetBrains+Mono:wght@400;700&family=Oswald:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* ================================================================
+   英語 VOCAB · MANGA STUDY
+   Manga panels, speed lines, dark ink aesthetic, neon accents
+   ================================================================ */
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --ink:#0d0d10;
+  --ink2:#141418;
+  --panel:#1a1a22;
+  --panel2:#1f1f2a;
+  --border:rgba(255,255,255,0.07);
+  --border2:rgba(255,255,255,0.13);
+  --red:#ff2233;
+  --red-glow:rgba(255,34,51,0.35);
+  --gold:#ffd700;
+  --gold-glow:rgba(255,215,0,0.3);
+  --cyan:#00f5ff;
+  --cyan-glow:rgba(0,245,255,0.3);
+  --white:#f5f5fa;
+  --grey:#8888a0;
+  --t:200ms cubic-bezier(.4,0,.2,1);
+}
+html,body{height:100%;background:var(--ink);color:var(--white);font-family:'Noto Sans JP',sans-serif;overflow-x:hidden;}
+
+/* ── MANGA BACKGROUND ── */
+body::before{
+  content:'';position:fixed;inset:0;
+  background:radial-gradient(ellipse at 20% 10%,rgba(255,34,51,.1) 0%,transparent 40%),
+             radial-gradient(ellipse at 80% 90%,rgba(0,245,255,.07) 0%,transparent 40%);
+  z-index:-2;pointer-events:none;
+}
+body::after{
+  content:'';position:fixed;inset:0;
+  background-image:repeating-linear-gradient(0deg,transparent,transparent 59px,rgba(255,255,255,.018) 59px,rgba(255,255,255,.018) 60px),
+                   repeating-linear-gradient(90deg,transparent,transparent 59px,rgba(255,255,255,.018) 59px,rgba(255,255,255,.018) 60px);
+  z-index:-1;pointer-events:none;
+}
+
+/* ── SPEED LINES SVG overlay ── */
+.speed-lines{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.04;}
+
+/* ── TOPBAR ── */
+.topbar{
+  position:sticky;top:0;z-index:200;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px 28px;
+  background:rgba(13,13,16,.92);
+  backdrop-filter:blur(20px);
+  border-bottom:2px solid var(--red);
+  box-shadow:0 2px 24px var(--red-glow);
+}
+.brand{display:flex;align-items:center;gap:14px;cursor:pointer;}
+.brand-logo{
+  width:42px;height:42px;
+  background:var(--red);
+  clip-path:polygon(10% 0%,90% 0%,100% 10%,100% 90%,90% 100%,10% 100%,0% 90%,0% 10%);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Bebas Neue',sans-serif;font-size:22px;color:#fff;
+  box-shadow:0 0 20px var(--red-glow);
+  animation:pulse-logo 3s ease infinite;
+}
+@keyframes pulse-logo{0%,100%{box-shadow:0 0 20px var(--red-glow);}50%{box-shadow:0 0 36px rgba(255,34,51,.6);}}
+.brand-text{line-height:1;}
+.brand-title{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:.08em;color:var(--white);}
+.brand-sub{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--red);letter-spacing:.18em;text-transform:uppercase;margin-top:2px;}
+.topbar-right{display:flex;gap:12px;align-items:center;}
+.pill{
+  display:flex;align-items:center;gap:7px;padding:5px 13px;
+  background:var(--panel);border:1px solid var(--border2);border-radius:999px;
+  font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--grey);
+  text-transform:uppercase;letter-spacing:.1em;transition:var(--t);
+}
+.pill:hover{border-color:var(--red);color:var(--white);}
+.pill .val{color:var(--gold);font-weight:700;}
+.pill-xp{border-color:rgba(255,215,0,.25);background:rgba(255,215,0,.06);}
+.pill-xp .val{color:var(--gold);}
+
+/* ── MAIN ── */
+main{max-width:1400px;margin:0 auto;padding:32px 28px;}
+
+/* ── SCREENS ── */
+.screen{display:none;animation:fadeIn .3s ease;}
+.screen.active{display:block;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+
+/* ── MANGA HERO ── */
+.hero{
+  position:relative;margin-bottom:40px;padding:40px 40px 40px 0;
+  display:flex;align-items:center;gap:48px;
+  overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;right:-20px;top:-20px;
+  width:300px;height:300px;
+  background:radial-gradient(circle,rgba(255,34,51,.15) 0%,transparent 70%);
+  pointer-events:none;
+}
+.manga-panel-hero{
+  position:relative;flex-shrink:0;
+  width:200px;height:200px;
+  border:3px solid var(--white);
+  background:var(--panel);
+  overflow:hidden;
+  transform:rotate(-2deg);
+  box-shadow:6px 6px 0 var(--red),-3px -3px 0 var(--gold);
+}
+.manga-panel-hero::after{
+  content:'';position:absolute;inset:0;
+  background:repeating-linear-gradient(45deg,transparent,transparent 4px,rgba(255,255,255,.02) 4px,rgba(255,255,255,.02) 5px);
+}
+.manga-char{font-size:120px;line-height:1;text-align:center;margin-top:10px;filter:drop-shadow(0 0 12px var(--red-glow));}
+.onomatopoeia{
+  position:absolute;bottom:4px;left:0;right:0;text-align:center;
+  font-family:'Bebas Neue',sans-serif;font-size:14px;letter-spacing:.2em;
+  color:var(--red);text-shadow:0 0 8px var(--red-glow);
+  text-transform:uppercase;
+}
+.hero-copy{flex:1;}
+.hero-jp{font-family:'Noto Sans JP',sans-serif;font-size:13px;color:var(--red);letter-spacing:.2em;text-transform:uppercase;margin-bottom:8px;}
+.hero-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(56px,7vw,96px);line-height:.9;
+  color:var(--white);letter-spacing:.04em;
+  text-shadow:4px 4px 0 rgba(255,34,51,.4);
+  margin-bottom:16px;
+}
+.hero-title span{color:var(--red);}
+.hero-desc{font-size:14px;color:var(--grey);line-height:1.7;max-width:480px;margin-bottom:24px;}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;}
+
+/* ── BUTTONS ── */
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:12px 24px;border:none;cursor:pointer;
+  font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:.1em;
+  text-transform:uppercase;transition:var(--t);position:relative;overflow:hidden;
+}
+.btn::before{content:'';position:absolute;inset:0;background:rgba(255,255,255,0);transition:var(--t);}
+.btn:hover::before{background:rgba(255,255,255,.08);}
+.btn-primary{
+  background:var(--red);color:#fff;
+  clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%);
+  box-shadow:0 0 24px var(--red-glow);
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 4px 32px var(--red-glow);}
+.btn-secondary{
+  background:transparent;color:var(--white);
+  border:2px solid var(--border2);
+  clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%);
+}
+.btn-secondary:hover{border-color:var(--red);color:var(--red);}
+.btn-gold{
+  background:var(--gold);color:var(--ink);
+  clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%);
+  box-shadow:0 0 20px var(--gold-glow);
+}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 4px 28px var(--gold-glow);}
+
+/* ── BENTO GRID ── */
+.bento-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;margin-bottom:40px;}
+.bento{
+  position:relative;background:var(--panel);
+  border:1px solid var(--border);border-radius:4px;
+  padding:22px;overflow:hidden;transition:var(--t);
+  clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px));
+}
+.bento::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--red);opacity:0;transition:var(--t);}
+.bento:hover{border-color:var(--border2);transform:translateY(-2px);}
+.bento:hover::before{opacity:1;}
+.bento-label{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--grey);letter-spacing:.18em;text-transform:uppercase;margin-bottom:10px;}
+.bento-value{font-family:'Bebas Neue',sans-serif;font-size:42px;line-height:1;color:var(--white);}
+.bento-value span{font-size:18px;color:var(--grey);margin-left:4px;}
+.bento-sub{font-size:12px;color:var(--grey);margin-top:6px;}
+.bento-accent-red .bento-value{color:var(--red);text-shadow:0 0 20px var(--red-glow);}
+.bento-accent-gold .bento-value{color:var(--gold);text-shadow:0 0 16px var(--gold-glow);}
+.bento-accent-cyan .bento-value{color:var(--cyan);text-shadow:0 0 16px var(--cyan-glow);}
+.bento-corner{position:absolute;bottom:10px;right:14px;font-size:10px;color:var(--border2);}
+.col-3{grid-column:span 3;}
+.col-4{grid-column:span 4;}
+.col-6{grid-column:span 6;}
+.col-12{grid-column:span 12;}
+
+/* ── PROGRESS BAR ── */
+.progress-wrap{margin-top:12px;}
+.progress-track{height:4px;background:var(--border2);border-radius:2px;overflow:hidden;}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--red),var(--gold));border-radius:2px;transition:width .6s cubic-bezier(.4,0,.2,1);}
+
+/* ── CHAPTER GRID ── */
+.section-header{
+  display:flex;align-items:center;gap:16px;margin-bottom:24px;
+}
+.section-title{font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:.06em;color:var(--white);}
+.section-num{
+  font-family:'Bebas Neue',sans-serif;font-size:14px;
+  background:var(--red);color:#fff;padding:2px 10px;
+  clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%);
+}
+.chapter-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-bottom:40px;}
+.chapter-card{
+  background:var(--panel);border:1px solid var(--border);border-radius:4px;
+  padding:18px;cursor:pointer;transition:var(--t);
+  clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px));
+  position:relative;overflow:hidden;
+}
+.chapter-card::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--red),transparent);opacity:0;transition:var(--t);
+}
+.chapter-card:hover{border-color:rgba(255,34,51,.4);transform:translateY(-3px) scale(1.01);box-shadow:0 8px 32px rgba(0,0,0,.4);}
+.chapter-card:hover::after{opacity:1;}
+.chapter-card.done{border-color:rgba(255,215,0,.25);background:rgba(255,215,0,.04);}
+.chapter-card.done::before{content:'✓';position:absolute;top:10px;right:12px;font-size:16px;color:var(--gold);}
+.chapter-num{font-family:'Bebas Neue',sans-serif;font-size:13px;color:var(--red);letter-spacing:.15em;margin-bottom:6px;}
+.chapter-name{font-size:13px;font-weight:700;color:var(--white);margin-bottom:8px;line-height:1.4;}
+.chapter-count{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--grey);}
+
+/* ── FLASHCARD SCREEN ── */
+.fc-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;}
+.fc-breadcrumb{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--grey);letter-spacing:.1em;text-transform:uppercase;}
+.fc-counter{font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--white);}
+.fc-counter span{color:var(--grey);}
+
+/* ── MANGA PANEL CARD ── */
+.manga-card-wrap{
+  max-width:700px;margin:0 auto;
+  position:relative;
+}
+.manga-card{
+  background:var(--panel);border:3px solid var(--white);
+  position:relative;overflow:hidden;cursor:pointer;
+  min-height:340px;display:flex;flex-direction:column;
+  transition:transform .15s ease,box-shadow .15s ease;
+  clip-path:polygon(0 0,calc(100% - 24px) 0,100% 24px,100% 100%,24px 100%,0 calc(100% - 24px));
+}
+.manga-card:hover{transform:scale(1.008);box-shadow:8px 8px 0 var(--red),-4px -4px 0 var(--gold);}
+.manga-card.flipped .card-front{opacity:0;transform:rotateY(90deg);}
+.manga-card.flipped .card-back{opacity:1;transform:rotateY(0);}
+
+/* speed lines inside card */
+.card-speedlines{
+  position:absolute;inset:0;
+  background:repeating-conic-gradient(from 0deg at 50% 50%,transparent 0deg,transparent 8deg,rgba(255,255,255,.012) 8deg,rgba(255,255,255,.012) 9deg);
+  pointer-events:none;
+}
+.card-front,.card-back{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:40px;transition:opacity .2s ease,transform .2s ease;
+}
+.card-back{opacity:0;transform:rotateY(-90deg);}
+.card-tag{
+  position:absolute;top:14px;left:14px;
+  font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--grey);
+  letter-spacing:.15em;text-transform:uppercase;
+  background:var(--ink2);padding:3px 9px;border:1px solid var(--border);
+}
+.card-tag-right{left:auto;right:14px;color:var(--red);border-color:rgba(255,34,51,.3);}
+.card-en{
+  font-family:'Bebas Neue',sans-serif;font-size:clamp(36px,6vw,72px);
+  line-height:1;letter-spacing:.04em;text-align:center;color:var(--white);
+  text-shadow:3px 3px 0 rgba(255,34,51,.3);margin-bottom:12px;
+}
+.card-hint{font-size:13px;color:var(--grey);letter-spacing:.12em;text-align:center;text-transform:uppercase;}
+.tap-hint{
+  position:absolute;bottom:16px;right:20px;
+  font-family:'Bebas Neue',sans-serif;font-size:12px;color:var(--border2);letter-spacing:.12em;
+  animation:blink 2s ease infinite;
+}
+@keyframes blink{0%,100%{opacity:.4;}50%{opacity:1;}}
+.card-fr{font-family:'Oswald',sans-serif;font-size:clamp(22px,4vw,40px);color:var(--red);text-align:center;margin-bottom:8px;font-weight:600;letter-spacing:.04em;}
+.card-unit{font-size:12px;color:var(--grey);text-align:center;margin-top:6px;}
+.card-example{
+  margin-top:16px;padding:12px 20px;
+  background:rgba(255,255,255,.04);border-left:3px solid var(--red);
+  font-size:13px;color:var(--grey);font-style:italic;line-height:1.6;
+  max-width:100%;text-align:left;width:100%;
+}
+
+/* ── FC ACTIONS ── */
+.fc-actions{display:flex;gap:12px;justify-content:center;margin-top:24px;flex-wrap:wrap;}
+.btn-wrong{background:rgba(255,34,51,.15);border:2px solid var(--red);color:var(--red);}
+.btn-wrong:hover{background:var(--red);color:#fff;}
+.btn-correct{background:rgba(61,220,151,.1);border:2px solid #3ddc97;color:#3ddc97;}
+.btn-correct:hover{background:#3ddc97;color:var(--ink);}
+
+/* ── QUIZ SCREEN ── */
+.quiz-wrap{max-width:680px;margin:0 auto;}
+.quiz-question{
+  background:var(--panel);border:2px solid var(--border2);
+  padding:36px;margin-bottom:24px;text-align:center;
+  clip-path:polygon(0 0,calc(100% - 20px) 0,100% 20px,100% 100%,20px 100%,0 calc(100% - 20px));
+  position:relative;
+}
+.quiz-q-en{font-family:'Bebas Neue',sans-serif;font-size:56px;letter-spacing:.04em;color:var(--white);line-height:1;margin-bottom:8px;}
+.quiz-q-type{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--red);letter-spacing:.2em;text-transform:uppercase;margin-bottom:16px;}
+.quiz-choices{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.quiz-choice{
+  background:var(--panel2);border:2px solid var(--border2);
+  padding:16px 20px;cursor:pointer;font-size:15px;
+  transition:var(--t);text-align:left;
+  clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px));
+  position:relative;overflow:hidden;
+}
+.quiz-choice::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--red);opacity:0;transition:var(--t);}
+.quiz-choice:hover{border-color:rgba(255,34,51,.5);background:rgba(255,34,51,.06);}
+.quiz-choice:hover::before{opacity:1;}
+.quiz-choice.correct{border-color:#3ddc97;background:rgba(61,220,151,.1);color:#3ddc97;}
+.quiz-choice.correct::before{background:#3ddc97;opacity:1;}
+.quiz-choice.wrong{border-color:var(--red);background:rgba(255,34,51,.12);color:var(--red);}
+.quiz-choice.wrong::before{opacity:1;}
+.quiz-choice.disabled{pointer-events:none;opacity:.5;}
+.quiz-choice-letter{
+  font-family:'Bebas Neue',sans-serif;font-size:18px;
+  margin-right:10px;color:var(--grey);
+}
+
+/* ── MANGA PANEL DECORATION (on results) ── */
+.manga-sfx{
+  font-family:'Bebas Neue',sans-serif;font-size:clamp(40px,8vw,100px);
+  letter-spacing:.02em;text-align:center;
+  background:linear-gradient(180deg,var(--white) 0%,var(--red) 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  text-shadow:none;filter:drop-shadow(4px 4px 0 rgba(255,34,51,.4));
+  line-height:1;
+}
+
+/* ── ABREV SECTION ── */
+.abrev-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin-bottom:32px;}
+.abrev-card{
+  background:var(--panel);border:1px solid var(--border);
+  padding:16px 18px;display:flex;align-items:flex-start;gap:14px;
+  clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px));
+  transition:var(--t);cursor:default;
+}
+.abrev-card:hover{border-color:rgba(255,34,51,.4);}
+.abrev-en{font-family:'Bebas Neue',sans-serif;font-size:26px;color:var(--red);min-width:60px;letter-spacing:.04em;line-height:1;}
+.abrev-info{}
+.abrev-full{font-size:12px;color:var(--white);font-weight:700;margin-bottom:2px;}
+.abrev-fr{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--grey);}
+
+/* ── 1000 WORDS SEARCH ── */
+.words-header{display:flex;gap:12px;align-items:center;margin-bottom:20px;flex-wrap:wrap;}
+.search-box{
+  flex:1;min-width:220px;
+  background:var(--panel);border:1px solid var(--border2);
+  padding:10px 16px;color:var(--white);font-size:14px;
+  font-family:'JetBrains Mono',monospace;
+  clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px));
+  outline:none;transition:var(--t);
+}
+.search-box:focus{border-color:var(--red);box-shadow:0 0 16px var(--red-glow);}
+.search-box::placeholder{color:var(--grey);}
+.words-table-wrap{overflow-x:auto;margin-bottom:32px;}
+.words-table{width:100%;border-collapse:collapse;}
+.words-table th{
+  background:var(--ink2);font-family:'Bebas Neue',sans-serif;
+  font-size:14px;letter-spacing:.12em;color:var(--red);
+  padding:10px 16px;text-align:left;border-bottom:2px solid var(--red);
+}
+.words-table td{
+  padding:10px 16px;border-bottom:1px solid var(--border);
+  font-size:13px;transition:var(--t);
+}
+.words-table tr:hover td{background:rgba(255,34,51,.04);}
+.words-table .en{font-family:'Bebas Neue',sans-serif;font-size:18px;color:var(--white);letter-spacing:.06em;}
+.words-table .fr{color:var(--grey);}
+.words-table .remembered{background:rgba(61,220,151,.05);}
+.words-table .remembered .en{color:#3ddc97;}
+.remember-btn{
+  background:none;border:1px solid var(--border2);color:var(--grey);
+  padding:4px 10px;font-size:11px;cursor:pointer;
+  font-family:'JetBrains Mono',monospace;letter-spacing:.1em;
+  transition:var(--t);
+}
+.remember-btn:hover{border-color:#3ddc97;color:#3ddc97;}
+.remember-btn.done{border-color:#3ddc97;color:#3ddc97;background:rgba(61,220,151,.1);}
+
+/* ── BOSS FIGHT (Quiz results) ── */
+.boss-panel{
+  max-width:600px;margin:40px auto;
+  border:3px solid var(--white);background:var(--panel);
+  position:relative;overflow:hidden;padding:40px;text-align:center;
+  clip-path:polygon(0 0,calc(100% - 30px) 0,100% 30px,100% 100%,30px 100%,0 calc(100% - 30px));
+}
+.boss-panel::before{content:'';position:absolute;inset:0;background:repeating-conic-gradient(from 0deg at 50% 50%,transparent 0deg,transparent 6deg,rgba(255,255,255,.01) 6deg,rgba(255,255,255,.01) 7deg);}
+.boss-title{font-family:'Bebas Neue',sans-serif;font-size:14px;letter-spacing:.3em;color:var(--red);text-transform:uppercase;margin-bottom:12px;}
+.boss-score-big{font-family:'Bebas Neue',sans-serif;font-size:100px;line-height:1;color:var(--white);text-shadow:6px 6px 0 rgba(255,34,51,.4);}
+.boss-score-big span{font-size:40px;color:var(--grey);}
+.boss-sfx{margin:20px 0;}
+.boss-stats{display:flex;justify-content:center;gap:32px;margin:24px 0;flex-wrap:wrap;}
+.boss-stat{text-align:center;}
+.boss-stat-val{font-family:'Bebas Neue',sans-serif;font-size:32px;}
+.boss-stat-label{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--grey);letter-spacing:.15em;text-transform:uppercase;}
+
+/* ── NOTIFICATION BUBBLE ── */
+.notif{
+  position:fixed;bottom:24px;right:24px;z-index:999;
+  background:var(--panel);border:2px solid var(--red);
+  padding:14px 20px;font-size:14px;
+  clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px));
+  transform:translateX(120%);transition:transform .4s cubic-bezier(.4,0,.2,1);
+  max-width:280px;
+}
+.notif.show{transform:translateX(0);}
+.notif-title{font-family:'Bebas Neue',sans-serif;font-size:16px;color:var(--red);letter-spacing:.1em;margin-bottom:4px;}
+.notif-body{font-size:12px;color:var(--grey);}
+
+/* ── NAV TABS ── */
+.nav-tabs{display:flex;gap:2px;margin-bottom:32px;border-bottom:2px solid var(--border);}
+.nav-tab{
+  padding:12px 22px;font-family:'Bebas Neue',sans-serif;
+  font-size:16px;letter-spacing:.1em;color:var(--grey);cursor:pointer;
+  border-bottom:3px solid transparent;margin-bottom:-2px;transition:var(--t);
+  text-transform:uppercase;
+}
+.nav-tab:hover{color:var(--white);}
+.nav-tab.active{color:var(--white);border-bottom-color:var(--red);}
+
+/* ── XP FLASH ── */
+.xp-flash{
+  position:fixed;top:80px;right:24px;z-index:999;
+  font-family:'Bebas Neue',sans-serif;font-size:32px;
+  color:var(--gold);pointer-events:none;
+  opacity:0;transform:translateY(0);
+  text-shadow:0 0 20px var(--gold-glow);
+}
+.xp-flash.animate{animation:xpPop 1.2s ease forwards;}
+@keyframes xpPop{
+  0%{opacity:0;transform:translateY(0);}
+  20%{opacity:1;transform:translateY(-20px);}
+  80%{opacity:1;transform:translateY(-50px);}
+  100%{opacity:0;transform:translateY(-70px);}
+}
+
+/* ── PANEL BORDERS ── */
+.panel-border-frame{
+  border:2px solid var(--white);padding:24px;position:relative;
+  margin-bottom:32px;
+}
+.panel-border-frame::before{
+  content:attr(data-label);position:absolute;top:-11px;left:20px;
+  background:var(--ink);padding:0 10px;
+  font-family:'Bebas Neue',sans-serif;font-size:14px;color:var(--red);letter-spacing:.2em;
+}
+
+/* ── KANJI DECORATIONS ── */
+.kanji-deco{
+  position:fixed;right:-20px;top:50%;transform:translateY(-50%);
+  font-family:'Noto Sans JP',sans-serif;font-size:180px;
+  color:rgba(255,34,51,.04);pointer-events:none;z-index:0;
+  writing-mode:vertical-rl;line-height:1;
+  user-select:none;
+}
+
+/* ── RESPONSIVE ── */
+@media(max-width:768px){
+  .hero{flex-direction:column;gap:24px;padding:24px 0;}
+  .manga-panel-hero{width:150px;height:150px;}
+  .manga-char{font-size:80px;}
+  .bento-grid{grid-template-columns:repeat(6,1fr);}
+  .col-3{grid-column:span 6;}
+  .col-4{grid-column:span 6;}
+  .col-6{grid-column:span 6;}
+  main{padding:20px 16px;}
+  .topbar{padding:10px 16px;}
+  .topbar-right{gap:6px;}
+  .pill{display:none;}
+  .quiz-choices{grid-template-columns:1fr;}
+  .card-en{font-size:36px;}
+}
+</style>
+</head>
+<body>
+
+<!-- Kanji decoration -->
+<div class="kanji-deco">英語</div>
+
+<!-- XP Flash -->
+<div class="xp-flash" id="xpFlash">+10 XP</div>
+
+<!-- Notification -->
+<div class="notif" id="notif">
+  <div class="notif-title" id="notif-title">Achievement!</div>
+  <div class="notif-body" id="notif-body"></div>
+</div>
+
+<!-- TOPBAR -->
+<header class="topbar">
+  <div class="brand" onclick="goScreen('dashboard')">
+    <div class="brand-logo">英</div>
+    <div class="brand-text">
+      <div class="brand-title">VOCAB・RYOKUZAN</div>
+      <div class="brand-sub">English Study System</div>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <div class="pill pill-xp">⚡ <span>XP</span> <span class="val" id="xp-display">0</span></div>
+    <div class="pill">📖 <span>Maîtrisés</span> <span class="val" id="mastered-display">0</span></div>
+    <div class="pill" id="countdown-pill">⏰ <span id="days-left">7</span><span> jours</span></div>
+  </div>
+</header>
+
+<main>
+
+<!-- ══════════════════════════════════════
+     DASHBOARD SCREEN
+══════════════════════════════════════ -->
+<div class="screen active" id="screen-dashboard">
+  
+  <!-- HERO -->
+  <div class="hero">
+    <div class="manga-panel-hero">
+      <div class="card-speedlines"></div>
+      <div class="manga-char">🥷</div>
+      <div class="onomatopoeia">STUDY · HARD!</div>
+    </div>
+    <div class="hero-copy">
+      <div class="hero-jp">第一話 · CHAPITRE 1</div>
+      <h1 class="hero-title">MASTER<br><span>ENGLISH</span><br>VOC</h1>
+      <p class="hero-desc">Tu as <strong style="color:var(--white)" id="days-hero">7 jours</strong> avant l'exam. Chaque flashcard est un coup d'épée. Chaque quiz est un boss fight. Commence maintenant — ou reste un NPC.</p>
+      <div class="hero-cta">
+        <button class="btn btn-primary" onclick="startQuickStudy()">⚔ COMMENCER</button>
+        <button class="btn btn-secondary" onclick="goScreen('flashcards')">📖 Flashcards</button>
+        <button class="btn btn-gold" onclick="goScreen('quiz')">🎯 Quiz Boss</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STATS BENTO -->
+  <div class="section-header">
+    <span class="section-num">STATS</span>
+    <div class="section-title">Ton Tableau de Bord</div>
+  </div>
+  <div class="bento-grid">
+    <div class="bento col-3 bento-accent-red">
+      <div class="bento-label">Total Mots</div>
+      <div class="bento-value" id="stat-total">1243<span>mots</span></div>
+      <div class="bento-sub">Toutes catégories</div>
+      <div class="bento-corner">01</div>
+    </div>
+    <div class="bento col-3 bento-accent-gold">
+      <div class="bento-label">Maîtrisés</div>
+      <div class="bento-value" id="stat-mastered">0<span>/%</span></div>
+      <div class="progress-wrap"><div class="progress-track"><div class="progress-fill" id="prog-mastered" style="width:0%"></div></div></div>
+      <div class="bento-corner">02</div>
+    </div>
+    <div class="bento col-3 bento-accent-cyan">
+      <div class="bento-label">Quiz Score Moyen</div>
+      <div class="bento-value" id="stat-avg">—<span>%</span></div>
+      <div class="bento-sub">Meilleur: <span id="stat-best">—</span>%</div>
+      <div class="bento-corner">03</div>
+    </div>
+    <div class="bento col-3">
+      <div class="bento-label">Streak</div>
+      <div class="bento-value" id="stat-streak">0<span>j</span></div>
+      <div class="bento-sub">Continue à étudier!</div>
+      <div class="bento-corner">04</div>
+    </div>
+  </div>
+
+  <!-- MODES -->
+  <div class="section-header">
+    <span class="section-num">MODES</span>
+    <div class="section-title">Choisir ton mode</div>
+  </div>
+  <div class="chapter-grid" style="grid-template-columns:repeat(auto-fill,minmax(260px,1fr))">
+    
+    <div class="chapter-card" onclick="goScreen('flashcards'); setCategory('business')">
+      <div class="chapter-num">MODE 01 · BUSINESS VOC</div>
+      <div class="chapter-name">💼 Business Vocabulary<br><span style="color:var(--grey);font-weight:400;font-size:12px;">Units 1-66 · Tous les termes</span></div>
+      <div class="chapter-count" id="count-business">~800 expressions</div>
+      <div class="progress-wrap" style="margin-top:10px"><div class="progress-track"><div class="progress-fill" id="prog-biz" style="width:0%"></div></div></div>
+    </div>
+
+    <div class="chapter-card" onclick="goScreen('flashcards'); setCategory('abbrev')">
+      <div class="chapter-num">MODE 02 · ABRÉVIATIONS</div>
+      <div class="chapter-name">📊 Acronymes & Abréviations<br><span style="color:var(--grey);font-weight:400;font-size:12px;">CEO, GDP, FTSE, CAC40...</span></div>
+      <div class="chapter-count">42 abréviations</div>
+      <div class="progress-wrap" style="margin-top:10px"><div class="progress-track"><div class="progress-fill" id="prog-abbrev" style="width:0%"></div></div></div>
+    </div>
+
+    <div class="chapter-card" onclick="goScreen('flashcards'); setCategory('words')">
+      <div class="chapter-num">MODE 03 · 1000 MOTS</div>
+      <div class="chapter-name">📚 Les 1000 Mots Fréquents<br><span style="color:var(--grey);font-weight:400;font-size:12px;">Vocabulaire de base essentiel</span></div>
+      <div class="chapter-count">~400 mots</div>
+      <div class="progress-wrap" style="margin-top:10px"><div class="progress-track"><div class="progress-fill" id="prog-words" style="width:0%"></div></div></div>
+    </div>
+
+    <div class="chapter-card" onclick="goScreen('quiz')">
+      <div class="chapter-num">MODE 04 · BOSS FIGHT</div>
+      <div class="chapter-name">⚔️ Quiz Toutes Catégories<br><span style="color:var(--grey);font-weight:400;font-size:12px;">4 choix · Score · Recommence</span></div>
+      <div class="chapter-count">Quiz aléatoire · 20 questions</div>
+    </div>
+
+    <div class="chapter-card" onclick="goScreen('abbrevs')">
+      <div class="chapter-num">MODE 05 · RÉFÉRENCE</div>
+      <div class="chapter-name">🗂 Table des Abréviations<br><span style="color:var(--grey);font-weight:400;font-size:12px;">Consulter toutes les abréviations</span></div>
+      <div class="chapter-count">Vue complète</div>
+    </div>
+
+    <div class="chapter-card" onclick="goScreen('words-list')">
+      <div class="chapter-num">MODE 06 · BROWSE</div>
+      <div class="chapter-name">🔍 Chercher un Mot<br><span style="color:var(--grey);font-weight:400;font-size:12px;">Filtrer, marquer comme appris</span></div>
+      <div class="chapter-count">Recherche instantanée</div>
+    </div>
+
+  </div>
+
+  <!-- MANGA PANEL QUOTE -->
+  <div class="panel-border-frame" data-label="SENSEI SAYS">
+    <div style="display:flex;gap:24px;align-items:center;">
+      <div style="font-size:64px;flex-shrink:0">🗡️</div>
+      <div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--white);margin-bottom:8px;">"A warrior who studies every day defeats a thousand enemies."</div>
+        <div style="font-size:13px;color:var(--grey);">Répétition espacée · 20 min/jour · Tu vas y arriver 💪</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════
+     FLASHCARD SCREEN
+══════════════════════════════════════ -->
+<div class="screen" id="screen-flashcards">
+  <div class="fc-header">
+    <div>
+      <div class="fc-breadcrumb" id="fc-breadcrumb">FLASHCARDS · BUSINESS VOC</div>
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--white);" id="fc-category-title">Business Vocabulary</div>
+    </div>
+    <div style="display:flex;gap:12px;align-items:center;">
+      <div class="fc-counter"><span id="fc-current">1</span> / <span id="fc-total" style="color:var(--grey)">100</span></div>
+      <button class="btn btn-secondary" onclick="goScreen('dashboard')" style="font-size:14px;padding:8px 16px;">← RETOUR</button>
+    </div>
+  </div>
+
+  <!-- progress bar -->
+  <div class="progress-track" style="margin-bottom:28px"><div class="progress-fill" id="fc-prog" style="width:1%"></div></div>
+
+  <!-- MANGA CARD -->
+  <div class="manga-card-wrap">
+    <div class="manga-card" id="manga-card" onclick="flipCard()">
+      <div class="card-speedlines"></div>
+      <div class="card-front">
+        <div class="card-tag" id="fc-unit-tag">UNIT 1</div>
+        <div class="card-tag card-tag-right">EN → FR</div>
+        <div class="card-en" id="fc-word">A FULL-TIME JOB</div>
+        <div class="card-hint">↓ Tap pour révéler ↓</div>
+        <div class="tap-hint">TAP!</div>
+      </div>
+      <div class="card-back">
+        <div class="card-tag" id="fc-unit-tag2">UNIT 1</div>
+        <div class="card-tag card-tag-right" style="color:var(--gold);border-color:rgba(255,215,0,.3)">RÉPONSE</div>
+        <div class="card-fr" id="fc-translation">Un job à plein temps</div>
+        <div class="card-unit" id="fc-context"></div>
+        <div class="tap-hint">NEXT!</div>
+      </div>
+    </div>
+    
+    <!-- ACTION BUTTONS -->
+    <div class="fc-actions" id="fc-actions" style="display:none">
+      <button class="btn btn-wrong" onclick="markCard(false)">✗ Pas encore (0 XP)</button>
+      <button class="btn btn-correct" onclick="markCard(true)">✓ Je sais ! (+10 XP)</button>
+    </div>
+    <div style="text-align:center;margin-top:16px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--grey);">
+      Clique sur la carte pour la retourner
+    </div>
+  </div>
+
+  <!-- SHUFFLE / NAV -->
+  <div style="display:flex;gap:12px;justify-content:center;margin-top:28px;flex-wrap:wrap;">
+    <button class="btn btn-secondary" onclick="prevCard()" style="font-size:14px;padding:10px 20px;">← PRÉC</button>
+    <button class="btn btn-secondary" onclick="shuffleCards()" style="font-size:14px;padding:10px 20px;">🔀 MÉLANGER</button>
+    <button class="btn btn-secondary" onclick="nextCard()" style="font-size:14px;padding:10px 20px;">SUIV →</button>
+    <button class="btn btn-primary" onclick="filterRemaining()" style="font-size:14px;padding:10px 20px;">👁 NON MAÎTRISÉS</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     QUIZ SCREEN
+══════════════════════════════════════ -->
+<div class="screen" id="screen-quiz">
+  <div class="fc-header">
+    <div>
+      <div class="fc-breadcrumb">BOSS FIGHT · QUIZ MODE</div>
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--white);">Quiz — <span id="quiz-cat">Toutes catégories</span></div>
+    </div>
+    <div style="display:flex;gap:12px;align-items:center;">
+      <div class="fc-counter">Q <span id="q-num">1</span>/<span style="color:var(--grey)" id="q-total">20</span></div>
+      <button class="btn btn-secondary" onclick="goScreen('dashboard')" style="font-size:14px;padding:8px 16px;">← RETOUR</button>
+    </div>
+  </div>
+
+  <div class="progress-track" style="margin-bottom:28px"><div class="progress-fill" id="quiz-prog" style="width:5%"></div></div>
+
+  <div class="quiz-wrap" id="quiz-running">
+    <div class="quiz-question">
+      <div class="card-speedlines"></div>
+      <div class="quiz-q-type" id="q-type">Traduis en français</div>
+      <div class="quiz-q-en" id="q-word">LOADING...</div>
+    </div>
+    <div class="quiz-choices" id="quiz-choices"></div>
+  </div>
+
+  <!-- RESULTS PANEL -->
+  <div class="boss-panel" id="quiz-results" style="display:none">
+    <div class="card-speedlines"></div>
+    <div class="boss-title">BOSS DEFEATED · RÉSULTATS</div>
+    <div class="boss-score-big"><span id="res-score">0</span><span>/<span id="res-total">20</span></span></div>
+    <div class="boss-sfx"><div class="manga-sfx" id="res-sfx">GREAT!</div></div>
+    <div class="boss-stats">
+      <div class="boss-stat"><div class="boss-stat-val" style="color:#3ddc97" id="res-correct">0</div><div class="boss-stat-label">Corrects</div></div>
+      <div class="boss-stat"><div class="boss-stat-val" style="color:var(--red)" id="res-wrong">0</div><div class="boss-stat-label">Erreurs</div></div>
+      <div class="boss-stat"><div class="boss-stat-val" style="color:var(--gold)" id="res-pct">0%</div><div class="boss-stat-label">Score</div></div>
+      <div class="boss-stat"><div class="boss-stat-val" style="color:var(--cyan)" id="res-xp">+0</div><div class="boss-stat-label">XP gagné</div></div>
+    </div>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:8px;">
+      <button class="btn btn-primary" onclick="startQuiz()">⚔ REJOUER</button>
+      <button class="btn btn-secondary" onclick="goScreen('dashboard')">← DASHBOARD</button>
+    </div>
+  </div>
+
+  <!-- QUIZ CATEGORY SELECTOR -->
+  <div id="quiz-cat-select" style="display:none;max-width:600px;margin:0 auto;">
+    <div style="font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--white);margin-bottom:20px;">Choisir la catégorie</div>
+    <div class="chapter-grid" style="grid-template-columns:1fr 1fr;">
+      <div class="chapter-card" onclick="startQuizCat('all')"><div class="chapter-num">TOUT</div><div class="chapter-name">Toutes catégories mélangées</div></div>
+      <div class="chapter-card" onclick="startQuizCat('business')"><div class="chapter-num">BUSINESS</div><div class="chapter-name">Business Vocabulary</div></div>
+      <div class="chapter-card" onclick="startQuizCat('abbrev')"><div class="chapter-num">ABRÉVIATIONS</div><div class="chapter-name">CEO, GDP, FTSE...</div></div>
+      <div class="chapter-card" onclick="startQuizCat('words')"><div class="chapter-num">1000 MOTS</div><div class="chapter-name">Fréquence générale</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     ABBREVIATIONS SCREEN
+══════════════════════════════════════ -->
+<div class="screen" id="screen-abbrevs">
+  <div class="fc-header">
+    <div>
+      <div class="fc-breadcrumb">RÉFÉRENCE</div>
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--white);">Table des Abréviations</div>
+    </div>
+    <button class="btn btn-secondary" onclick="goScreen('dashboard')" style="font-size:14px;padding:8px 16px;">← RETOUR</button>
+  </div>
+  <div class="abrev-grid" id="abrev-grid"></div>
+</div>
+
+<!-- ══════════════════════════════════════
+     WORDS LIST SCREEN
+══════════════════════════════════════ -->
+<div class="screen" id="screen-words-list">
+  <div class="fc-header">
+    <div>
+      <div class="fc-breadcrumb">BROWSE · RECHERCHE</div>
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--white);">Tous les Mots</div>
+    </div>
+    <button class="btn btn-secondary" onclick="goScreen('dashboard')" style="font-size:14px;padding:8px 16px;">← RETOUR</button>
+  </div>
+  <div class="words-header">
+    <input class="search-box" id="word-search" placeholder="🔍 Chercher un mot en anglais ou français..." oninput="filterWords()">
+    <div class="nav-tabs" style="border:none;margin:0;">
+      <div class="nav-tab active" onclick="switchWordTab('all',this)">Tout</div>
+      <div class="nav-tab" onclick="switchWordTab('business',this)">Business</div>
+      <div class="nav-tab" onclick="switchWordTab('words',this)">1000 Mots</div>
+      <div class="nav-tab" onclick="switchWordTab('abbrev',this)">Abréviations</div>
+    </div>
+  </div>
+  <div class="words-table-wrap">
+    <table class="words-table">
+      <thead><tr><th>Anglais</th><th>Français</th><th>Catégorie</th><th></th></tr></thead>
+      <tbody id="words-tbody"></tbody>
+    </table>
+  </div>
+</div>
+
+</main>
+
+<script>
+/* ═══════════════════════════════════════════════════════
+   DATA — All vocabulary
+═══════════════════════════════════════════════════════ */
+
+const ABBREVS = [
+  {en:'CEO',full:'Chief Executive Officer',fr:'PDG – Président Directeur Général'},
+  {en:'CFO',full:'Chief Financial Officer',fr:'Directeur Financier'},
+  {en:'COO',full:'Chief Operating Officer',fr:'Directeur des Opérations'},
+  {en:'HR',full:'Human Resource',fr:'RH – Ressources Humaines'},
+  {en:'HRD',full:'Human Resource Department',fr:'DRH – Département des Ressources Humaines'},
+  {en:'HRM',full:'Human Resource Management',fr:'GRH – Gestion des Ressources Humaines'},
+  {en:'CSR',full:'Corporate Social Responsibility',fr:'RSE – Responsabilité Sociale de l\'Entreprise'},
+  {en:'VP',full:'Vice President',fr:'VP – Vice Président'},
+  {en:'EAP',full:'Employee Assistance Program',fr:'Programme d\'Aide aux Employés'},
+  {en:'PhD',full:'Doctor of Philosophy',fr:'Doctorat'},
+  {en:'PLC',full:'Public Limited Company',fr:'Société anonyme cotée en bourse'},
+  {en:'R&D',full:'Research and Development',fr:'Recherche et Développement'},
+  {en:'SME',full:'Small and Medium Enterprise',fr:'PME – Petite et Moyenne Entreprise'},
+  {en:'VLE',full:'Virtual Learning Environment',fr:'Environnement Numérique d\'Apprentissage'},
+  {en:'FMCG',full:'Fast-Moving Consumer Goods',fr:'Produits de Grande Consommation'},
+  {en:'GNP',full:'Gross National Product',fr:'PNB – Produit National Brut'},
+  {en:'GDP',full:'Gross Domestic Product',fr:'PIB – Produit Intérieur Brut'},
+  {en:'ISA',full:'Individual Savings Account',fr:'Compte d\'Épargne Individuel'},
+  {en:'LLP',full:'Limited Liability Partnership',fr:'Partenariat à Responsabilité Limitée'},
+  {en:'Ltd.',full:'Limited Company',fr:'Société à Responsabilité Limitée'},
+  {en:'RSI',full:'Repetitive Strain Injury',fr:'TMS – Troubles Musculo-Squelettiques'},
+  {en:'HQ',full:'Headquarters',fr:'Siège Social'},
+  {en:'MD',full:'Managing Director',fr:'DG – Directeur Général'},
+  {en:'Inc.',full:'Incorporated',fr:'SA – Société par Actions'},
+  {en:'CAD',full:'Computer Assisted Design',fr:'CAO – Conception Assistée par Ordinateur'},
+  {en:'CAM',full:'Computer Assisted Manufacturing',fr:'FAO – Fabrication Assistée par Ordinateur'},
+  {en:'B2C',full:'Business to Consumer',fr:'Entreprise → Consommateur'},
+  {en:'B2B',full:'Business to Business',fr:'Entreprise → Entreprise'},
+  {en:'B2G',full:'Business to Government',fr:'Commercialisation vers le Gouvernement'},
+  {en:'COGS',full:'Cost Of Goods Sold',fr:'Coût des Marchandises Vendues'},
+  {en:'IPO',full:'Initial Public Offering',fr:'Offre Publique Initiale'},
+  {en:'FTSE',full:'Financial Times Stock Exchange',fr:'Indice Boursier du Royaume-Uni'},
+  {en:'DJIA',full:'Dow Jones Industrial Average',fr:'Indice Boursier des États-Unis'},
+  {en:'NASDAQ',full:'National Association of Securities Dealers Automated Quotations',fr:'Indice Boursier Américain'},
+  {en:'CAC 40',full:'Continuous Assisted Quotation 40',fr:'Indice Boursier de la France'},
+  {en:'DAX',full:'Deutscher Aktienindex',fr:'Indice Boursier de l\'Allemagne'},
+  {en:'NIKKEI',full:'Nihon Keizai Shimbun',fr:'Indice Boursier du Japon'},
+  {en:'Hang Seng',full:'Hong Kong Stock Market Index',fr:'Indice Boursier de Hong Kong'},
+  {en:'SSE',full:'Shanghai Stock Exchange',fr:'Indice Boursier de la Chine'},
+  {en:'BEL 20',full:'Belgian 20 Index',fr:'Indice Boursier de la Belgique'},
+  {en:'4 Ps',full:'Product, Price, Place, Promotion',fr:'Produit, Prix, Distribution, Communication'},
+  {en:'AGM',full:'Annual General Meeting',fr:'Réunion Annuelle Générale'},
+  {en:'EGM',full:'Extraordinary General Meeting',fr:'Réunion Générale Extraordinaire'},
+];
+
+const BUSINESS_VOC = [
+  // UNIT 1
+  {en:'A full-time job',fr:'Un job à plein temps',unit:'Unit 1'},
+  {en:'A part-time job',fr:'Un job à temps partiel',unit:'Unit 1'},
+  {en:'A permanent job',fr:'Un travail permanent',unit:'Unit 1'},
+  {en:'A temporary job',fr:'Un travail temporaire',unit:'Unit 1'},
+  {en:'To be in charge of',fr:'Être chargé de',unit:'Unit 1'},
+  {en:'To be in work',fr:'Avoir du travail',unit:'Unit 1'},
+  {en:'To be off work',fr:'Être en congé',unit:'Unit 1'},
+  {en:'To be out of work',fr:'Être au chômage',unit:'Unit 1'},
+  {en:'To deal with',fr:'Faire affaire avec',unit:'Unit 1'},
+  {en:'To manage',fr:'Diriger, gérer',unit:'Unit 1'},
+  {en:'To run',fr:'Diriger (en y étant, ex: un magasin)',unit:'Unit 1'},
+  {en:'To work on',fr:'Travailler sur',unit:'Unit 1'},
+  // UNIT 2
+  {en:'A nine-to-five job',fr:'Un job de 9h à 17h',unit:'Unit 2'},
+  {en:'Commuters',fr:'Les navetteurs',unit:'Unit 2'},
+  {en:'Day shift',fr:'Service de jour',unit:'Unit 2'},
+  {en:'Night shift',fr:'Service de nuit',unit:'Unit 2'},
+  {en:'Flextime',fr:'Horaire flexible',unit:'Unit 2'},
+  {en:'Teleworking / telecommuting',fr:'Travailler à distance par internet',unit:'Unit 2'},
+  {en:'To clock in/on',fr:'Pointer l\'heure d\'arrivée',unit:'Unit 2'},
+  {en:'To clock out/off',fr:'Pointer l\'heure de départ',unit:'Unit 2'},
+  {en:'To commute',fr:'Faire la navette',unit:'Unit 2'},
+  {en:'Working from home',fr:'Travailler à la maison',unit:'Unit 2'},
+  // UNIT 3
+  {en:'A covering letter',fr:'Une lettre de motivation',unit:'Unit 3'},
+  {en:'An application form',fr:'Un formulaire de candidature',unit:'Unit 3'},
+  {en:'Headhunter',fr:'Chasseur de tête',unit:'Unit 3'},
+  {en:'To apply for / make an application',fr:'Postuler pour',unit:'Unit 3'},
+  {en:'To shortlist',fr:'Faire une présélection',unit:'Unit 3'},
+  {en:'To turn down something',fr:'Refuser quelque chose',unit:'Unit 3'},
+  {en:'Vacant situation / vacancies',fr:'Offres d\'emploi',unit:'Unit 3'},
+  {en:'The psychometric test',fr:'Le test psychométrique',unit:'Unit 3'},
+  {en:'The recruitment / hiring',fr:'Le recrutement',unit:'Unit 3'},
+  // UNIT 4
+  {en:'Computer-literate',fr:'À l\'aise avec les ordinateurs',unit:'Unit 4'},
+  {en:'Highly skilled',fr:'Hautement qualifié',unit:'Unit 4'},
+  {en:'In-house training courses',fr:'Stages de formation',unit:'Unit 4'},
+  {en:'Self-starters / proactive',fr:'Qui travaille par soi-même',unit:'Unit 4'},
+  {en:'Team players',fr:'Qui aime travailler en équipe',unit:'Unit 4'},
+  {en:'To train as / qualify as',fr:'Former / qualifié en tant que',unit:'Unit 4'},
+  {en:'Unskilled',fr:'Non qualifié',unit:'Unit 4'},
+  // UNIT 5
+  {en:'A basic salary',fr:'Salaire de base',unit:'Unit 5'},
+  {en:'A commission',fr:'Prime supplémentaire au salaire de base',unit:'Unit 5'},
+  {en:'A company car',fr:'Une voiture de société',unit:'Unit 5'},
+  {en:'Fat cats',fr:'Cadres avec salaire élevé et beaucoup de bénéfices',unit:'Unit 5'},
+  {en:'Overtime',fr:'Heures supplémentaires',unit:'Unit 5'},
+  {en:'Performance-related bonus',fr:'Bonus selon les performances',unit:'Unit 5'},
+  {en:'Perks',fr:'Avantages',unit:'Unit 5'},
+  {en:'Share / stock options',fr:'Possibilité d\'acheter des actions à prix réduit',unit:'Unit 5'},
+  {en:'Fringe benefits',fr:'Avantages sociaux',unit:'Unit 5'},
+  // UNIT 6
+  {en:'White-collar workers',fr:'Les "cols blancs" – employés de bureau',unit:'Unit 6'},
+  {en:'Manual / blue-collar workers',fr:'Employés à la chaîne, à la production',unit:'Unit 6'},
+  {en:'A go-slow',fr:'Ralentissement intentionné de la production',unit:'Unit 6'},
+  {en:'A strike / stoppage / walk-out',fr:'Une grève',unit:'Unit 6'},
+  {en:'An overtime ban',fr:'Refus de faire des heures supplémentaires',unit:'Unit 6'},
+  {en:'Industrial action',fr:'Action industrielle (grève, etc.)',unit:'Unit 6'},
+  {en:'Labor / trade unions',fr:'Le syndicat',unit:'Unit 6'},
+  {en:'Open-plan offices',fr:'Bureaux ouverts, sans cloisons',unit:'Unit 6'},
+  {en:'Payroll',fr:'Bordereau de salaires',unit:'Unit 6'},
+  // UNIT 7
+  {en:'To work your way up the career ladder',fr:'Grimper les échelons',unit:'Unit 7'},
+  {en:'Freelancers',fr:'Des indépendants',unit:'Unit 7'},
+  {en:'Job insecurity',fr:'Job non sûr',unit:'Unit 7'},
+  {en:'Outplacement advice',fr:'Aide à retrouver du travail après licenciement',unit:'Unit 7'},
+  {en:'To be demoted',fr:'Être rétrogradé',unit:'Unit 7'},
+  {en:'To be dismissed / fired / sacked',fr:'Être viré suite à une faute professionnelle',unit:'Unit 7'},
+  {en:'To be laid off / made redundant',fr:'Être invité à démissionner sans faute',unit:'Unit 7'},
+  {en:'To downsize',fr:'Réduire les effectifs',unit:'Unit 7'},
+  {en:'To outsource',fr:'Employer des services extérieurs',unit:'Unit 7'},
+  {en:'To resign / hand in your notice',fr:'Démissionner',unit:'Unit 7'},
+  // UNIT 8
+  {en:'Affirmative action / positive discrimination',fr:'Aide apportée à des groupes discriminés',unit:'Unit 8'},
+  {en:'Racial discrimination / racism',fr:'Discrimination raciale / racisme',unit:'Unit 8'},
+  {en:'Sexual harassment',fr:'Harcèlement sexuel',unit:'Unit 8'},
+  {en:'To bully',fr:'Utiliser sa position pour blesser ou menacer',unit:'Unit 8'},
+  {en:'To harass',fr:'Harceler',unit:'Unit 8'},
+  // UNIT 9
+  {en:'An executive',fr:'Un cadre',unit:'Unit 9'},
+  {en:'Line managers',fr:'Gestionnaires hiérarchiques',unit:'Unit 9'},
+  {en:'Middle managers',fr:'Cadres intermédiaires',unit:'Unit 9'},
+  {en:'Non-executive director',fr:'Directeur non-exécutif',unit:'Unit 9'},
+  {en:'Senior executives / top executives',fr:'Cadres supérieurs',unit:'Unit 9'},
+  {en:'The board',fr:'Le conseil d\'administration',unit:'Unit 9'},
+  {en:'To head (up)',fr:'Être à la tête',unit:'Unit 9'},
+  // UNIT 10
+  {en:'An entrepreneur',fr:'Un entrepreneur',unit:'Unit 10'},
+  {en:'Business empire',fr:'Grande compagnie dirigée par une personne ou famille',unit:'Unit 10'},
+  {en:'Entrepreneurial',fr:'D\'un esprit d\'entreprise',unit:'Unit 10'},
+  {en:'Leadership skills',fr:'Compétences de leader',unit:'Unit 10'},
+  {en:'Magnates / moguls / tycoons',fr:'Hommes/femmes d\'affaires très puissants',unit:'Unit 10'},
+  {en:'Start-up',fr:'Démarrage, lancement d\'entreprise',unit:'Unit 10'},
+  {en:'To found / establish',fr:'Fonder',unit:'Unit 10'},
+  // UNIT 11
+  {en:'Big business',fr:'Grandes compagnies, holdings',unit:'Unit 11'},
+  {en:'Corporate culture',fr:'Culture d\'entreprise',unit:'Unit 11'},
+  {en:'Corporate headquarters',fr:'Siège social',unit:'Unit 11'},
+  {en:'Multinational',fr:'Entreprise ayant des activités dans d\'autres pays',unit:'Unit 11'},
+  {en:'Self-employed person',fr:'Personne indépendante',unit:'Unit 11'},
+  {en:'To nationalize',fr:'Nationaliser (l\'État achète)',unit:'Unit 11'},
+  {en:'To privatize',fr:'Privatiser (l\'État vend à des investisseurs)',unit:'Unit 11'},
+  // UNIT 12
+  {en:'A sole trader / owner',fr:'Propriétaire unique',unit:'Unit 12'},
+  {en:'Building societies',fr:'Sociétés de prêt pour immobilier',unit:'Unit 12'},
+  {en:'Limited liability',fr:'Responsabilité limitée',unit:'Unit 12'},
+  {en:'Non-profit / not-for-profit',fr:'ASBL, association caritative',unit:'Unit 12'},
+  {en:'PLC – Public Limited Company',fr:'Société anonyme',unit:'Unit 12'},
+  {en:'To demutualize',fr:'Devenir une société anonyme avec actionnaires',unit:'Unit 12'},
+  {en:'Voluntary sector',fr:'Le secteur de bénévolat',unit:'Unit 12'},
+  // UNIT 13
+  {en:'Aerospace',fr:'Aérospatiale (avions, véhicules spatiaux)',unit:'Unit 13'},
+  {en:'Catering',fr:'Restauration (restaurants, bars)',unit:'Unit 13'},
+  {en:'Computer hardware',fr:'Matériel informatique',unit:'Unit 13'},
+  {en:'Food processing',fr:'Les conserves, les surgelés',unit:'Unit 13'},
+  {en:'Manufacturing industry / sector',fr:'Industrie / secteur manufacturier',unit:'Unit 13'},
+  {en:'Pharmaceuticals',fr:'Pharmaceutique (médicaments)',unit:'Unit 13'},
+  // UNIT 14
+  {en:'Beta version',fr:'Première version',unit:'Unit 14'},
+  {en:'Field trials',fr:'Tests sur le terrain (réaction du consommateur)',unit:'Unit 14'},
+  {en:'Focus group',fr:'Groupe de discussion',unit:'Unit 14'},
+  {en:'Market research',fr:'Étude de marché',unit:'Unit 14'},
+  {en:'Product launch',fr:'Moment où le produit est disponible à la vente',unit:'Unit 14'},
+  {en:'Prototypes',fr:'Prototypes',unit:'Unit 14'},
+  {en:'Rollout',fr:'Déploiement pour tester la réaction',unit:'Unit 14'},
+  {en:'To recall a product',fr:'Demander le retour d\'un produit',unit:'Unit 14'},
+  // UNIT 15
+  {en:'Breakthrough',fr:'Une percée, une découverte',unit:'Unit 15'},
+  {en:'Copyright',fr:'Brevet dans la publication',unit:'Unit 15'},
+  {en:'Cutting / leading edge',fr:'À la pointe de',unit:'Unit 15'},
+  {en:'Innovative',fr:'Innovant',unit:'Unit 15'},
+  {en:'Intellectual property',fr:'La loi relatant des brevets et licences',unit:'Unit 15'},
+  {en:'Obsolete',fr:'Obsolète',unit:'Unit 15'},
+  {en:'Patent',fr:'Brevet',unit:'Unit 15'},
+  {en:'Royalties',fr:'Paiement pour utiliser une innovation sous licence',unit:'Unit 15'},
+  {en:'State-of-the-art',fr:'Au sommet de l\'art',unit:'Unit 15'},
+  // UNIT 16
+  {en:'Assembly line',fr:'Chaîne de montage',unit:'Unit 16'},
+  {en:'Cost-effective',fr:'Économiquement intéressant malgré coût élevé',unit:'Unit 16'},
+  {en:'Industrial robots',fr:'Robots industriels',unit:'Unit 16'},
+  {en:'Labour-intensive',fr:'Travail intensif',unit:'Unit 16'},
+  {en:'Output',fr:'Nombre/type de produits qu\'une entreprise produit',unit:'Unit 16'},
+  {en:'Overproduction / surplus capacity',fr:'Surproduction',unit:'Unit 16'},
+  {en:'Productivity',fr:'Mesure de la quantité produite par employé',unit:'Unit 16'},
+  {en:'To mass-produce',fr:'Produire en masse',unit:'Unit 16'},
+  // UNIT 17
+  {en:'Just-in-time',fr:'Dans les temps (production)',unit:'Unit 17'},
+  {en:'Lean production / manufacturing',fr:'Production efficace',unit:'Unit 17'},
+  {en:'Outsourcing',fr:'Employer des compagnies extérieures',unit:'Unit 17'},
+  {en:'Raw materials',fr:'Matières premières',unit:'Unit 17'},
+  {en:'Subcontracting',fr:'Sous-traitance',unit:'Unit 17'},
+  {en:'Work-in-progress',fr:'Travail en cours',unit:'Unit 17'},
+  // UNIT 18
+  {en:'Custom-built / tailor-made',fr:'Produits faits sur mesure',unit:'Unit 18'},
+  {en:'Economies of scale',fr:'Économies d\'échelle',unit:'Unit 18'},
+  {en:'Mass customization',fr:'Produits en masse adaptés à chaque consommateur',unit:'Unit 18'},
+  {en:'Mass production',fr:'Production de masse',unit:'Unit 18'},
+  {en:'Standardization',fr:'Standardisation',unit:'Unit 18'},
+  // UNIT 19
+  {en:'Customer base',fr:'Clientèle',unit:'Unit 19'},
+  {en:'End-users',fr:'Utilisateurs finaux',unit:'Unit 19'},
+  {en:'Industrial buyer',fr:'Acheteur industriel',unit:'Unit 19'},
+  {en:'Market forces',fr:'Forces du marché',unit:'Unit 19'},
+  {en:'Seller / vendor',fr:'Vendeur',unit:'Unit 19'},
+  {en:'Vending machine',fr:'Distributeur automatique',unit:'Unit 19'},
+  // UNIT 20
+  {en:'Intense / stiff / fierce competition',fr:'Concurrence intense, dure, féroce',unit:'Unit 20'},
+  {en:'Market growth',fr:'La croissance du marché',unit:'Unit 20'},
+  {en:'Market leader',fr:'Leader du marché',unit:'Unit 20'},
+  {en:'Market share',fr:'Part de marché',unit:'Unit 20'},
+  {en:'To corner a market',fr:'Accaparer un marché',unit:'Unit 20'},
+  {en:'To dominate a market',fr:'Dominer un marché',unit:'Unit 20'},
+  {en:'To monopolize a market',fr:'Avoir le monopole du marché',unit:'Unit 20'},
+  {en:'To penetrate a market',fr:'Pénétrer un marché (y vendre de plus en plus)',unit:'Unit 20'},
+  // UNIT 21
+  {en:'The four Ps (4Ps)',fr:'Produit, Prix, Distribution, Communication',unit:'Unit 21'},
+  {en:'The marketing mix',fr:'Combiner les 4Ps avec succès pour vendre',unit:'Unit 21'},
+  {en:'Market orientation',fr:'Tout est fait pour satisfaire les besoins du marché',unit:'Unit 21'},
+  {en:'Market-driven / market-led',fr:'Orienté marché',unit:'Unit 21'},
+  // UNIT 22
+  {en:'A brand name',fr:'Un nom de marque',unit:'Unit 22'},
+  {en:'Brand awareness',fr:'Notoriété d\'une marque',unit:'Unit 22'},
+  {en:'Branding',fr:'Créer et maintenir des marques dans l\'esprit des clients',unit:'Unit 22'},
+  {en:'Fast moving consumer goods (FMCG)',fr:'Biens de consommation à vente rapide',unit:'Unit 22'},
+  {en:'Generic product / generics',fr:'Produits sans marque',unit:'Unit 22'},
+  {en:'Own-brand product',fr:'Produit avec le nom du détaillant',unit:'Unit 22'},
+  {en:'Product lifecycle',fr:'Étapes de la durée de vie des produits',unit:'Unit 22'},
+  {en:'Product positioning',fr:'Comment le produit est perçu vs concurrents',unit:'Unit 22'},
+  // UNIT 23
+  {en:'A niche market',fr:'Petit groupe d\'acheteurs avec besoins particuliers',unit:'Unit 23'},
+  {en:'Discounting',fr:'Vendre à plus bas prix que le marché',unit:'Unit 23'},
+  {en:'High-end = top-end',fr:'Haut de gamme',unit:'Unit 23'},
+  {en:'Low-end = bottom-end',fr:'Bas de gamme',unit:'Unit 23'},
+  {en:'Price boom',fr:'Période de hausse rapide des prix',unit:'Unit 23'},
+  {en:'Price controls',fr:'Gouvernement limite l\'augmentation des prix',unit:'Unit 23'},
+  {en:'Price cut',fr:'Réduction des prix',unit:'Unit 23'},
+  {en:'Price hike',fr:'Augmentation des prix',unit:'Unit 23'},
+  {en:'Price war',fr:'Compagnies réduisent leurs prix tour à tour',unit:'Unit 23'},
+  {en:'To move upmarket',fr:'Monter en gamme',unit:'Unit 23'},
+  {en:'To sell at a discount',fr:'Vendre au rabais',unit:'Unit 23'},
+  // UNIT 24
+  {en:'Chain store',fr:'Magasin d\'une chaîne',unit:'Unit 24'},
+  {en:'Cold calls',fr:'Appels impromptus (à froid)',unit:'Unit 24'},
+  {en:'Convenience store',fr:'Supérette, épicerie de quartier',unit:'Unit 24'},
+  {en:'Cutting out the middleman',fr:'Acheter directement du producteur',unit:'Unit 24'},
+  {en:'Direct mail',fr:'Publipostage',unit:'Unit 24'},
+  {en:'Franchisees',fr:'Franchisés (à qui appartient la franchise)',unit:'Unit 24'},
+  {en:'Franchisor',fr:'Franchiseur',unit:'Unit 24'},
+  {en:'Retail outlet / sales outlet',fr:'Points de vente',unit:'Unit 24'},
+  {en:'Telemarketing',fr:'Télémarketing',unit:'Unit 24'},
+  // UNIT 25
+  {en:'An advertising campaign',fr:'Une campagne publicitaire',unit:'Unit 25'},
+  {en:'An advertising medium',fr:'Un support publicitaire',unit:'Unit 25'},
+  {en:'Cross-promotion',fr:'Promotion croisée entre produits liés',unit:'Unit 25'},
+  {en:'Loyalty cards',fr:'Cartes de fidélité',unit:'Unit 25'},
+  {en:'Product endorsement',fr:'Produit recommandé par des célébrités',unit:'Unit 25'},
+  {en:'Sponsorship',fr:'Le parrainage',unit:'Unit 25'},
+  {en:'To advertise',fr:'Faire de la publicité',unit:'Unit 25'},
+  // UNIT 26
+  {en:'Auction site',fr:'Site d\'enchères',unit:'Unit 26'},
+  {en:'B2B e-commerce',fr:'Vente entre entreprises sur internet',unit:'Unit 26'},
+  {en:'B2C e-commerce',fr:'Vendre aux clients sur internet',unit:'Unit 26'},
+  {en:'Collaborative sites',fr:'Sites de travail collaboratif en ligne',unit:'Unit 26'},
+  {en:'Dot-com bust',fr:'Écroulement des "pointscom"',unit:'Unit 26'},
+  {en:'E-procurement',fr:'Acheter ses provisions sur internet',unit:'Unit 26'},
+  // UNIT 27
+  {en:'Cost of goods sold (COGS)',fr:'Coûts variables dans la fabrication',unit:'Unit 27'},
+  {en:'Direct costs',fr:'Coûts directs',unit:'Unit 27'},
+  {en:'Fixed costs',fr:'Coûts fixes (ne changent pas avec la production)',unit:'Unit 27'},
+  {en:'Gross margin',fr:'Marge brute = prix vente - coûts directs',unit:'Unit 27'},
+  {en:'Net margin / profit margin',fr:'Marge nette = prix vente - coûts totaux',unit:'Unit 27'},
+  {en:'Revenue',fr:'Les recettes',unit:'Unit 27'},
+  {en:'Sales forecast',fr:'La prévision des ventes',unit:'Unit 27'},
+  {en:'Turnover',fr:'Le chiffre d\'affaires',unit:'Unit 27'},
+  {en:'Variable costs',fr:'Coûts variables (changent avec la production)',unit:'Unit 27'},
+  // UNIT 28
+  {en:'Break even',fr:'Atteindre l\'équilibre financier',unit:'Unit 28'},
+  {en:'Economies of scale',fr:'Économie d\'échelle',unit:'Unit 28'},
+  {en:'Loss-making',fr:'Déficitaire',unit:'Unit 28'},
+  {en:'Money-spinners / cash cows',fr:'"Vaches à lait" (très rentable)',unit:'Unit 28'},
+  {en:'To make a profit',fr:'Faire des profits',unit:'Unit 28'},
+  {en:'To reach break-even point',fr:'Atteindre le seuil de rentabilité',unit:'Unit 28'},
+  // UNIT 29
+  {en:'Accounts payable',fr:'Comptes créditeurs',unit:'Unit 29'},
+  {en:'Accounts receivable',fr:'Débiteurs',unit:'Unit 29'},
+  {en:'Bad debts',fr:'Créances douteuses',unit:'Unit 29'},
+  {en:'Cashflow',fr:'Flux de trésorerie',unit:'Unit 29'},
+  {en:'Invoice',fr:'Facture',unit:'Unit 29'},
+  {en:'To chase an invoice',fr:'Poursuivre une facture',unit:'Unit 29'},
+  {en:'To pay upfront',fr:'Payer à l\'avance',unit:'Unit 29'},
+  {en:'Trade credit',fr:'Crédit commercial',unit:'Unit 29'},
+  // UNIT 30
+  {en:'Balance sheet',fr:'Bilan financier',unit:'Unit 30'},
+  {en:'Current assets',fr:'Actifs à court terme',unit:'Unit 30'},
+  {en:'Current liability',fr:'Dette à payer dans l\'année',unit:'Unit 30'},
+  {en:'Depreciation / amortization',fr:'Dépréciation, amortissement',unit:'Unit 30'},
+  {en:'Fixed assets',fr:'Actifs fixes (équipements, machines, immeubles)',unit:'Unit 30'},
+  {en:'Goodwill',fr:'Valeur d\'une entreprise via sa réputation',unit:'Unit 30'},
+  {en:'Intangible assets',fr:'Actifs incorporels',unit:'Unit 30'},
+  // UNIT 31
+  {en:'Annual report',fr:'Rapport annuel des résultats',unit:'Unit 31'},
+  {en:'Auditors',fr:'Auditeurs, vérificateurs',unit:'Unit 31'},
+  {en:'Bottom line',fr:'Résultat financier (figure finale)',unit:'Unit 31'},
+  {en:'Creative accounting / window dressing',fr:'Comptabilité créative',unit:'Unit 31'},
+  {en:'Gross profit',fr:'Bénéfice brut',unit:'Unit 31'},
+  {en:'In the black',fr:'Quand une compagnie fait un profit',unit:'Unit 31'},
+  {en:'In the red',fr:'Quand une compagnie est en perte',unit:'Unit 31'},
+  {en:'Net profit',fr:'Bénéfice net',unit:'Unit 31'},
+  {en:'Profit and loss account',fr:'Compte des profits et des pertes',unit:'Unit 31'},
+  // UNIT 32
+  {en:'Bonds',fr:'Obligations',unit:'Unit 32'},
+  {en:'Capital',fr:'Le capital',unit:'Unit 32'},
+  {en:'Collateral / security for loan',fr:'Sûretés ou garanties de prêt',unit:'Unit 32'},
+  {en:'Dividends',fr:'Dividendes',unit:'Unit 32'},
+  {en:'Leverage / gearing',fr:'Ratio entre emprunt et capital social',unit:'Unit 32'},
+  {en:'Shareholders',fr:'Actionnaires',unit:'Unit 32'},
+  {en:'Shares / stock',fr:'Actions',unit:'Unit 32'},
+  {en:'To raise capital',fr:'Réunir, lever des capitaux',unit:'Unit 32'},
+  // UNIT 33
+  {en:'Debt burden',fr:'Fardeau de la dette',unit:'Unit 33'},
+  {en:'Debt default',fr:'Défaut de la dette',unit:'Unit 33'},
+  {en:'Insolvent',fr:'Insolvable',unit:'Unit 33'},
+  {en:'To bail out',fr:'Pour renflouer',unit:'Unit 33'},
+  {en:'To cease trading',fr:'Cesser ses activités',unit:'Unit 33'},
+  {en:'To go bankrupt / bust',fr:'Faire faillite',unit:'Unit 33'},
+  {en:'To go into liquidation',fr:'Aller en liquidation',unit:'Unit 33'},
+  {en:'To wind up',fr:'Liquider',unit:'Unit 33'},
+  // UNIT 34
+  {en:'A majority stake / holding',fr:'Investisseur possède plus de 50% des parts',unit:'Unit 34'},
+  {en:'A minority stake / holding',fr:'Investisseur possède moins de 50% des parts',unit:'Unit 34'},
+  {en:'Acquisition',fr:'Acquisition',unit:'Unit 34'},
+  {en:'Conglomerate',fr:'Large groupe de compagnies',unit:'Unit 34'},
+  {en:'Hostile bid',fr:'OPA hostile',unit:'Unit 34'},
+  {en:'Merger',fr:'Fusionnement',unit:'Unit 34'},
+  {en:'Parent company',fr:'Société mère',unit:'Unit 34'},
+  {en:'Poison pill',fr:'Pilule empoisonnée (défense anti-OPA)',unit:'Unit 34'},
+  {en:'Subsidiary',fr:'Filiale',unit:'Unit 34'},
+  {en:'Takeover (bid)',fr:'OPA – Offre Publique d\'Achat',unit:'Unit 34'},
+  {en:'To merge',fr:'Fusionner',unit:'Unit 34'},
+  {en:'White knight',fr:'Chevalier blanc',unit:'Unit 34'},
+  // UNIT 35
+  {en:'A mortgage',fr:'Un prêt hypothécaire',unit:'Unit 35'},
+  {en:'Banking charges',fr:'Les frais bancaires',unit:'Unit 35'},
+  {en:'Current account',fr:'Compte courant',unit:'Unit 35'},
+  {en:'Deposit account / saving account',fr:'Compte épargne',unit:'Unit 35'},
+  {en:'Interest rate',fr:'Taux d\'intérêt',unit:'Unit 35'},
+  {en:'Joint account',fr:'Compte conjoint',unit:'Unit 35'},
+  {en:'The overdraft',fr:'Le découvert',unit:'Unit 35'},
+  {en:'To be in the black',fr:'Être dans le positif',unit:'Unit 35'},
+  {en:'To go into the red',fr:'Aller dans le négatif',unit:'Unit 35'},
+  // UNIT 36
+  {en:'Brokers / dealers / traders',fr:'Courtiers, négociants, traders',unit:'Unit 36'},
+  {en:'Capital markets / securities markets',fr:'Marchés des capitaux',unit:'Unit 36'},
+  {en:'Currencies (foreign exchange = forex)',fr:'Devises',unit:'Unit 36'},
+  {en:'Flotation',fr:'Entrée en bourse',unit:'Unit 36'},
+  {en:'Futures contract',fr:'Contrat à terme',unit:'Unit 36'},
+  {en:'Options contract',fr:'Contrats d\'option',unit:'Unit 36'},
+  {en:'Speculator',fr:'Spéculateur',unit:'Unit 36'},
+  {en:'Stock market',fr:'Bourse',unit:'Unit 36'},
+  {en:'To float a company',fr:'Coter une société en bourse',unit:'Unit 36'},
+  // UNIT 37
+  {en:'Bearish',fr:'Baissier, pessimiste',unit:'Unit 37'},
+  {en:'Blue chips',fr:'Actions de sociétés cotées de grande qualité',unit:'Unit 37'},
+  {en:'Bull market',fr:'Marché haussier',unit:'Unit 37'},
+  {en:'Crash / collapse',fr:'Effondrement boursier',unit:'Unit 37'},
+  {en:'Market capitalization',fr:'Capitalisation boursière',unit:'Unit 37'},
+  {en:'Panic selling',fr:'Vente de panique',unit:'Unit 37'},
+  {en:'Sentiment is bullish',fr:'Le sentiment est haussier / optimiste',unit:'Unit 37'},
+  {en:'The bear market',fr:'Le marché baissier',unit:'Unit 37'},
+  // UNIT 38
+  {en:'Economic indicators',fr:'Indicateurs économiques',unit:'Unit 38'},
+  {en:'Economic output',fr:'Production économique',unit:'Unit 38'},
+  {en:'GDP – Gross Domestic Product',fr:'PIB – valeur des biens et services dans les frontières',unit:'Unit 38'},
+  {en:'GNP – Gross National Product',fr:'PNB – valeur des biens et services d\'un pays',unit:'Unit 38'},
+  {en:'Growth rate',fr:'Taux de croissance',unit:'Unit 38'},
+  {en:'Inflation',fr:'Inflation (augmentation des prix)',unit:'Unit 38'},
+  {en:'The balance of payments',fr:'Différence entre l\'argent entrant et sortant d\'un pays',unit:'Unit 38'},
+  {en:'Trade deficit',fr:'Déficit commercial (importe plus qu\'exporte)',unit:'Unit 38'},
+  {en:'Trade surplus',fr:'Surplus commercial (exporte plus qu\'importe)',unit:'Unit 38'},
+  // UNIT 39
+  {en:'A boom',fr:'Forte augmentation de la demande avec indicateurs élevés',unit:'Unit 39'},
+  {en:'A recession',fr:'Période de croissance négative',unit:'Unit 39'},
+  {en:'A slump',fr:'Très forte récession',unit:'Unit 39'},
+  {en:'Stagflation',fr:'Faible croissance + forte inflation',unit:'Unit 39'},
+  {en:'Stagnation',fr:'Économie augmente très lentement ou pas',unit:'Unit 39'},
+  {en:'To bottom out',fr:'Tomber au minimum',unit:'Unit 39'},
+  {en:'To level off / remain steady',fr:'Rester stable',unit:'Unit 39'},
+  {en:'To peak',fr:'Atteindre un pic',unit:'Unit 39'},
+  // UNIT 40
+  {en:'Bribery',fr:'Corruption',unit:'Unit 40'},
+  {en:'Embezzlement',fr:'Détournements de fonds',unit:'Unit 40'},
+  {en:'Fraud',fr:'Fraude',unit:'Unit 40'},
+  {en:'Identity theft',fr:'Vol d\'identité',unit:'Unit 40'},
+  {en:'Insider dealing / trading',fr:'Opérations d\'initiés',unit:'Unit 40'},
+  {en:'Money laundering',fr:'Blanchiment d\'argent',unit:'Unit 40'},
+  {en:'Price fixing',fr:'Fixation des prix (ex: par un cartel)',unit:'Unit 40'},
+  // UNIT 41
+  {en:'Carbon footprint',fr:'Empreinte carbone',unit:'Unit 41'},
+  {en:'Carbon offset',fr:'Compensation de carbone',unit:'Unit 41'},
+  {en:'Child labour',fr:'Travail d\'enfant',unit:'Unit 41'},
+  {en:'Code of ethics / conduct',fr:'Code d\'éthique',unit:'Unit 41'},
+  {en:'Corporate social responsibility (CSR)',fr:'Responsabilité sociale des entreprises (RSE)',unit:'Unit 41'},
+  {en:'Global warming / climate change',fr:'Réchauffement climatique',unit:'Unit 41'},
+  {en:'Sweatshop labour',fr:'Ateliers de misère',unit:'Unit 41'},
+  // UNIT 42-43
+  {en:'Ahead of schedule',fr:'En avance sur l\'emploi du temps',unit:'Unit 42'},
+  {en:'Behind schedule',fr:'En retard sur l\'horaire',unit:'Unit 42'},
+  {en:'Gantt chart',fr:'Diagramme de Gantt',unit:'Unit 42'},
+  {en:'Lead time',fr:'Délai',unit:'Unit 42'},
+  {en:'To prioritize',fr:'Donner la priorité',unit:'Unit 42'},
+  {en:'Burn out',fr:'Épuisement professionnel',unit:'Unit 43'},
+  {en:'Downshifting / rebalancing',fr:'Rééquilibrer vie pro/perso',unit:'Unit 43'},
+  {en:'Rat race',fr:'Course effrénée',unit:'Unit 43'},
+  // UNIT 44-45
+  {en:'Authoritarian',fr:'Autoritaire',unit:'Unit 44'},
+  {en:'Charisma',fr:'Charisme',unit:'Unit 44'},
+  {en:'Empowerment',fr:'Octroi de plus de pouvoir aux employés',unit:'Unit 44'},
+  {en:'Subordinates',fr:'Subordonnés',unit:'Unit 44'},
+  {en:'Top-down approach',fr:'Approche descendante',unit:'Unit 44'},
+  {en:'Visionary',fr:'Visionnaire',unit:'Unit 44'},
+  {en:'Cultural differences',fr:'Différences culturelles',unit:'Unit 45'},
+  {en:'Power-distance',fr:'Distance hiérarchique',unit:'Unit 45'},
+  // UNIT 46-48
+  {en:'Collectivism',fr:'Collectivisme',unit:'Unit 46'},
+  {en:'Individualism',fr:'Individualisme',unit:'Unit 46'},
+  {en:'Punctuality',fr:'Ponctualité',unit:'Unit 46'},
+  {en:'Mobile phone / cellphone',fr:'GSM',unit:'Unit 47'},
+  {en:'Videoconferencing',fr:'Vidéoconférence',unit:'Unit 47'},
+  {en:'Voicemail',fr:'Messagerie vocale',unit:'Unit 47'},
+  {en:'The line\'s busy',fr:'La ligne est occupée',unit:'Unit 48'},
+  {en:'To hang up',fr:'Raccrocher',unit:'Unit 48'},
+  // UNIT 55-66
+  {en:'AGM – Annual general meeting',fr:'Réunion annuelle générale',unit:'Unit 55'},
+  {en:'Brainstorming',fr:'Brainstorming',unit:'Unit 55'},
+  {en:'To bring forward a meeting',fr:'Avancer une réunion',unit:'Unit 55'},
+  {en:'To chair a meeting',fr:'Diriger une réunion',unit:'Unit 55'},
+  {en:'To postpone a meeting',fr:'Retarder une réunion',unit:'Unit 55'},
+  {en:'Wandering off the point',fr:'S\'égarer du sujet',unit:'Unit 55'},
+  {en:'To sum up',fr:'Pour résumer',unit:'Unit 59'},
+  {en:'To compromise',fr:'Faire des compromis',unit:'Unit 59'},
+  {en:'Irreconcilable differences',fr:'Différences irréconciliables',unit:'Unit 66'},
+  {en:'Legally binding contract',fr:'Contrat juridiquement contraignant',unit:'Unit 66'},
+  {en:'Mediator',fr:'Médiateur',unit:'Unit 66'},
+  {en:'To draw up a contract',fr:'Établir un contrat',unit:'Unit 66'},
+  {en:'Bargaining',fr:'Marchandage',unit:'Unit 63'},
+  {en:'Negotiate',fr:'Négocier',unit:'Unit 63'},
+  {en:'Protracted negotiation',fr:'Négociations prolongées',unit:'Unit 63'},
+  {en:'Trade-off',fr:'Compromis',unit:'Unit 65'},
+  {en:'Deadlock / stalemate / impasse',fr:'Impasse',unit:'Unit 66'},
+];
+
+const WORDS_1000 = [
+  {en:'Able',fr:'Capable'},{en:'Accept',fr:'Accepter'},{en:'Account',fr:'Compte'},
+  {en:'Act',fr:'Acte / Loi'},{en:'Active',fr:'Actif'},{en:'Add',fr:'Ajouter'},
+  {en:'Advance',fr:'Avance'},{en:'Advantage',fr:'Avantage'},{en:'Affair',fr:'Affaire'},
+  {en:'Age',fr:'Âge'},{en:'Agent',fr:'Agent'},{en:'Agree',fr:'Être d\'accord'},
+  {en:'Allow',fr:'Permettre'},{en:'Amount',fr:'Quantité / Montant'},{en:'Ancient',fr:'Antique'},
+  {en:'Answer',fr:'Réponse'},{en:'Apply',fr:'Appliquer'},{en:'Appoint',fr:'Nommer'},
+  {en:'Army',fr:'Armée'},{en:'Art',fr:'Art'},{en:'Attack',fr:'Attaque'},
+  {en:'Attempt',fr:'Tentative'},{en:'Average',fr:'Moyenne'},{en:'Back',fr:'En arrière'},
+  {en:'Bad',fr:'Mal'},{en:'Bank',fr:'Banque / Rive'},{en:'Base',fr:'Base'},
+  {en:'Battle',fr:'Bataille'},{en:'Bear',fr:'Ours'},{en:'Beauty',fr:'Beauté'},
+  {en:'Become',fr:'Devenir'},{en:'Believe',fr:'Croire'},{en:'Belong',fr:'Appartenir'},
+  {en:'Big',fr:'Grand'},{en:'Bill',fr:'Facture / Billet'},{en:'Black',fr:'Noir'},
+  {en:'Blood',fr:'Sang'},{en:'Blue',fr:'Bleu'},{en:'Board',fr:'Conseil / Tableau'},
+  {en:'Body',fr:'Corps / Organisme'},{en:'Book',fr:'Livre'},{en:'Box',fr:'Boîte'},
+  {en:'Boy',fr:'Garçon'},{en:'Branch',fr:'Branche'},{en:'Break',fr:'Pause'},
+  {en:'Bridge',fr:'Pont'},{en:'Bright',fr:'Brillant'},{en:'Broad',fr:'Large'},
+  {en:'Build',fr:'Construire'},{en:'Business',fr:'Affaire / Activité'},{en:'Buy',fr:'Acheter'},
+  {en:'Call',fr:'Appel'},{en:'Capital',fr:'Capital / Capitale'},{en:'Care',fr:'Soin'},
+  {en:'Carry',fr:'Porter'},{en:'Cause',fr:'Cause'},{en:'Change',fr:'Changement / Monnaie'},
+  {en:'Character',fr:'Caractère / Personnage'},{en:'Charge',fr:'Charge'},{en:'Chief',fr:'Chef'},
+  {en:'Child',fr:'Enfant'},{en:'Choose',fr:'Choisir'},{en:'Church',fr:'Église'},
+  {en:'City',fr:'Ville'},{en:'Claim',fr:'Réclamation'},{en:'Class',fr:'Classe'},
+  {en:'Clear',fr:'Clair'},{en:'Close',fr:'De près'},{en:'Coal',fr:'Charbon'},
+  {en:'Colour',fr:'Couleur'},{en:'Command',fr:'Commande'},{en:'Committee',fr:'Comité'},
+  {en:'Common',fr:'Commun'},{en:'Company',fr:'Entreprise'},{en:'Complete',fr:'Complet'},
+  {en:'Concern',fr:'Préoccupation / Entreprise'},{en:'Continue',fr:'Continuer'},{en:'Control',fr:'Contrôle'},
+  {en:'Cost',fr:'Coût'},{en:'Council',fr:'Conseil'},{en:'Count',fr:'Compter'},
+  {en:'Country',fr:'Pays'},{en:'Course',fr:'Cours'},{en:'Court',fr:'Cour / Tribunal'},
+  {en:'Danger',fr:'Danger'},{en:'Dark',fr:'Sombre'},{en:'Date',fr:'Date / Rendez-vous'},
+  {en:'Day',fr:'Jour'},{en:'Dead',fr:'Mort'},{en:'Deal',fr:'Accord'},
+  {en:'Decide',fr:'Décider'},{en:'Declare',fr:'Déclarer'},{en:'Deep',fr:'Profond'},
+  {en:'Defeat',fr:'Défaite'},{en:'Degree',fr:'Degré / Diplôme'},{en:'Demand',fr:'Demande'},
+  {en:'Department',fr:'Département'},{en:'Depend',fr:'Dépendre'},{en:'Describe',fr:'Décrire'},
+  {en:'Desire',fr:'Désir'},{en:'Destroy',fr:'Détruire'},{en:'Develop',fr:'Développer'},
+  {en:'Difference',fr:'Différence'},{en:'Difficult',fr:'Difficile'},{en:'Discover',fr:'Découvrir'},
+  {en:'Divide',fr:'Diviser'},{en:'Door',fr:'Porte'},{en:'Doubt',fr:'Doute'},
+  {en:'Draw',fr:'Dessiner / Tirer'},{en:'Dream',fr:'Rêve'},{en:'Dress',fr:'Robe'},
+  {en:'Drink',fr:'Boisson'},{en:'Drive',fr:'Énergie / Promenade en voiture'},
+  {en:'Drop',fr:'Baisse / Goutte'},{en:'Dry',fr:'Sec'},{en:'Duty',fr:'Devoir / Droit'},
+  {en:'Earth',fr:'Terre'},{en:'East',fr:'Est'},{en:'Easy',fr:'Facile'},
+  {en:'Effort',fr:'Effort'},{en:'Efficient',fr:'Efficace'},{en:'Elect',fr:'Élire'},
+  {en:'Employ',fr:'Employer'},{en:'End',fr:'Fin'},{en:'Enemy',fr:'Ennemi'},
+  {en:'Enjoy',fr:'Aimer / Jouir de'},{en:'Equal',fr:'Égal'},{en:'Escape',fr:'Évasion'},
+  {en:'Evening',fr:'Soirée'},{en:'Event',fr:'Événement'},{en:'Exchange',fr:'Échange'},
+  {en:'Exercise',fr:'Exercice'},{en:'Experience',fr:'Expérience'},{en:'Experiment',fr:'Expérience'},
+  {en:'Explain',fr:'Expliquer'},{en:'Eye',fr:'Œil'},{en:'Face',fr:'Visage'},
+  {en:'Fact',fr:'Fait'},{en:'Factory',fr:'Usine'},{en:'Fail',fr:'Échouer'},
+  {en:'Faith',fr:'Foi'},{en:'Fall',fr:'Chute / Automne'},{en:'Famous',fr:'Célèbre'},
+  {en:'Farm',fr:'Ferme'},{en:'Fear',fr:'Crainte'},{en:'Field',fr:'Champ / Domaine'},
+  {en:'Fight',fr:'Combat'},{en:'Figure',fr:'Figure / Chiffre'},{en:'Fill',fr:'Remplir'},
+  {en:'Find',fr:'Découvrir'},{en:'Fine',fr:'Amende'},{en:'Fire',fr:'Feu'},
+  {en:'Floor',fr:'Plancher / Étage'},{en:'Flow',fr:'Flux'},{en:'Follow',fr:'Suivre'},
+  {en:'Food',fr:'Nourriture'},{en:'Force',fr:'Force'},{en:'Foreign',fr:'Étranger'},
+  {en:'Forget',fr:'Oublier'},{en:'Form',fr:'Forme / Formulaire'},{en:'Fortune',fr:'Fortune'},
+  {en:'Free',fr:'Libre / Gratuit'},{en:'Fresh',fr:'Frais'},{en:'Friend',fr:'Ami'},
+  {en:'Full',fr:'Plein / Complet'},{en:'Future',fr:'Avenir'},{en:'Gain',fr:'Gain'},
+  {en:'Garden',fr:'Jardin'},{en:'General',fr:'Général'},{en:'Gift',fr:'Cadeau'},
+  {en:'Gold',fr:'Or'},{en:'Good',fr:'Bon'},{en:'Great',fr:'Grand / Super'},
+  {en:'Green',fr:'Vert'},{en:'Ground',fr:'Raison / Terre'},{en:'Group',fr:'Groupe'},
+  {en:'Grow',fr:'Grandir'},{en:'Hand',fr:'Main'},{en:'Happen',fr:'Arriver'},
+  {en:'Happy',fr:'Heureux'},{en:'Hard',fr:'Durement'},{en:'Head',fr:'Tête / Responsable'},
+  {en:'Hear',fr:'Entendre'},{en:'Heart',fr:'Cœur'},{en:'Heat',fr:'Chaleur'},
+  {en:'Heavy',fr:'Lourd'},{en:'Help',fr:'Aide'},{en:'High',fr:'Haut'},
+  {en:'Hill',fr:'Colline'},{en:'History',fr:'Histoire'},{en:'Home',fr:'Maison'},
+  {en:'Hope',fr:'Espoir'},{en:'Horse',fr:'Cheval'},{en:'House',fr:'Maison'},
+  {en:'Human',fr:'Homme'},{en:'Idea',fr:'Idée'},{en:'Important',fr:'Important'},
+  {en:'Include',fr:'Inclure'},{en:'Increase',fr:'Augmentation'},{en:'Industry',fr:'Industrie'},
+  {en:'Influence',fr:'Influence'},{en:'Interest',fr:'Intérêt'},{en:'Iron',fr:'Fer'},
+  {en:'Join',fr:'Rejoindre'},{en:'Joy',fr:'Joie'},{en:'Judge',fr:'Juge'},
+  {en:'Justice',fr:'Justice'},{en:'Keep',fr:'Garder'},{en:'Kill',fr:'Tuer'},
+  {en:'Kind',fr:'Sorte'},{en:'King',fr:'Roi'},{en:'Knowledge',fr:'Connaissance'},
+  {en:'Light',fr:'Lumière'},{en:'Limit',fr:'Limite'},{en:'Line',fr:'Ligne'},
+  {en:'Listen',fr:'Écouter'},{en:'Literature',fr:'Littérature'},{en:'Live',fr:'Vivre'},
+  {en:'Local',fr:'Local'},{en:'Look',fr:'Regard / Apparence'},{en:'Lord',fr:'Seigneur'},
+  {en:'Lose',fr:'Perdre'},{en:'Loss',fr:'Perte'},{en:'Love',fr:'Amour'},
+  {en:'Low',fr:'Bas'},{en:'Machine',fr:'Machine'},{en:'Main',fr:'Principal'},
+  {en:'Make',fr:'Faire'},{en:'Man',fr:'Homme'},{en:'Manner',fr:'Façon'},
+  {en:'Market',fr:'Marché'},{en:'Marry',fr:'Marier'},{en:'Mass',fr:'Masse / Messe'},
+  {en:'Master',fr:'Maître'},{en:'Material',fr:'Matériel / Matière'},{en:'Matter',fr:'Matière / Question'},
+  {en:'Mean',fr:'Moyen'},{en:'Measure',fr:'Mesure'},{en:'Member',fr:'Membre'},
+  {en:'Memory',fr:'Mémoire / Souvenir'},{en:'Mention',fr:'Mention'},{en:'Metal',fr:'Métal'},
+  {en:'Middle',fr:'Milieu'},{en:'Mile',fr:'Mile'},{en:'Million',fr:'Million'},
+  {en:'Mind',fr:'Prendre soin de'},{en:'Minister',fr:'Ministre'},{en:'Modern',fr:'Moderne'},
+  {en:'Money',fr:'Argent'},{en:'Month',fr:'Mois'},{en:'Moon',fr:'Lune'},
+  {en:'Morning',fr:'Matin'},{en:'Mountain',fr:'Montagne'},{en:'Move',fr:'Mouvement'},
+  {en:'Music',fr:'Musique'},{en:'Nation',fr:'Nation'},{en:'Nature',fr:'Nature'},
+  {en:'Near',fr:'Près'},{en:'Necessary',fr:'Nécessaire'},{en:'Need',fr:'Besoin'},
+  {en:'Neighbour',fr:'Voisin'},{en:'News',fr:'Nouvelles'},{en:'Night',fr:'Nuit'},
+  {en:'Noble',fr:'Noble'},{en:'Note',fr:'Note / Billet'},{en:'Notice',fr:'Avis'},
+  {en:'Object',fr:'Objet'},{en:'Observe',fr:'Observer'},{en:'Offer',fr:'Offre'},
+  {en:'Office',fr:'Bureau / Fonctions'},{en:'Often',fr:'Souvent'},{en:'Oil',fr:'Huile / Pétrole'},
+  {en:'Opinion',fr:'Avis'},{en:'Opportunity',fr:'Occasion'},{en:'Order',fr:'Ordre / Commande'},
+  {en:'Ordinary',fr:'Ordinaire'},{en:'Organize',fr:'Organiser'},{en:'Ought',fr:'Doit'},
+  {en:'Owe',fr:'Devoir'},{en:'Own',fr:'Propre'},{en:'Page',fr:'Page'},
+  {en:'Paint',fr:'Peinture'},{en:'Paper',fr:'Papier / Journal'},{en:'Part',fr:'Partie'},
+  {en:'Particular',fr:'Détail'},{en:'Party',fr:'Parti / Fête'},{en:'Pass',fr:'Passe'},
+  {en:'Peace',fr:'Paix'},{en:'People',fr:'Les gens / Le peuple'},{en:'Permit',fr:'Permis'},
+  {en:'Person',fr:'Personne'},{en:'Picture',fr:'Image'},{en:'Place',fr:'Endroit / Place'},
+  {en:'Plan',fr:'Plan'},{en:'Plant',fr:'Usine / Plante'},{en:'Political',fr:'Politique'},
+  {en:'Poor',fr:'Pauvre / Faible'},{en:'Position',fr:'Position / Poste'},{en:'Possible',fr:'Possible'},
+  {en:'Post',fr:'Poste'},{en:'Poverty',fr:'Pauvreté'},{en:'Power',fr:'Pouvoir / Puissance'},
+  {en:'Prepare',fr:'Préparer'},{en:'Present',fr:'Présent / Cadeau'},{en:'President',fr:'Président'},
+  {en:'Press',fr:'Appuyer / Presser'},{en:'Pressure',fr:'Pression'},{en:'Price',fr:'Prix'},
+  {en:'Private',fr:'Privé'},{en:'Problem',fr:'Problème'},{en:'Product',fr:'Produit'},
+  {en:'Profit',fr:'Bénéfice'},{en:'Progress',fr:'Progrès'},{en:'Promise',fr:'Promesse'},
+  {en:'Property',fr:'Propriété'},{en:'Protect',fr:'Protéger'},{en:'Provide',fr:'Fournir'},
+  {en:'Public',fr:'Public'},{en:'Purpose',fr:'But'},{en:'Quality',fr:'Qualité'},
+  {en:'Quantity',fr:'Quantité'},{en:'Quarter',fr:'Quart / Quartier / Trimestre'},
+  {en:'Race',fr:'Course / Race'},{en:'Raise',fr:'Augmentation'},{en:'Rate',fr:'Taux / Tarif'},
+  {en:'Rather',fr:'Plutôt'},{en:'Read',fr:'Lire'},{en:'Real',fr:'Réel / Vrai'},
+  {en:'Reason',fr:'Raison'},{en:'Recent',fr:'Récent'},{en:'Recognize',fr:'Reconnaître'},
+  {en:'Record',fr:'Rapport / Record'},{en:'Red',fr:'Rouge'},{en:'Reduce',fr:'Réduire'},
+  {en:'Regard',fr:'Respect'},{en:'Relation',fr:'Relation'},{en:'Religion',fr:'Religion'},
+  {en:'Remain',fr:'Rester'},{en:'Remember',fr:'Souvenir'},{en:'Reply',fr:'Réponse'},
+  {en:'Report',fr:'Rapport'},{en:'Represent',fr:'Représenter'},{en:'Reserve',fr:'Réserve'},
+  {en:'Respect',fr:'Respect'},{en:'Result',fr:'Résultat'},{en:'Return',fr:'Retour'},
+  {en:'Rich',fr:'Riche'},{en:'Right',fr:'Droit'},{en:'Rise',fr:'Hausse / Ascension'},
+  {en:'Road',fr:'Route'},{en:'Room',fr:'Pièce / Chambre'},{en:'Rule',fr:'Règle / Autorité'},
+  {en:'Run',fr:'Course'},{en:'Safe',fr:'Coffre-fort / Sûr'},{en:'Sale',fr:'Vente'},
+  {en:'Same',fr:'Même'},{en:'Save',fr:'Sauver / Économiser'},{en:'School',fr:'École'},
+  {en:'Science',fr:'Science'},{en:'Season',fr:'Saison'},{en:'Secret',fr:'Secret'},
+  {en:'See',fr:'Voir'},{en:'Sell',fr:'Vendre'},{en:'Send',fr:'Envoyer'},
+  {en:'Sense',fr:'Sens'},{en:'Serious',fr:'Sérieux'},{en:'Service',fr:'Service'},
+  {en:'Share',fr:'Part / Action'},{en:'Show',fr:'Spectacle / Salon'},{en:'Side',fr:'Côté'},
+  {en:'Sign',fr:'Signe / Panneau'},{en:'Silver',fr:'Argent'},{en:'Simple',fr:'Simple'},
+  {en:'Situation',fr:'Situation'},{en:'Size',fr:'Taille'},{en:'Small',fr:'Petit'},
+  {en:'Social',fr:'Social'},{en:'Society',fr:'Société'},{en:'Son',fr:'Fils'},
+  {en:'Sound',fr:'Son'},{en:'South',fr:'Sud'},{en:'Space',fr:'Espace'},
+  {en:'Speak',fr:'Parler'},{en:'Special',fr:'Spécial'},{en:'Speed',fr:'Vitesse'},
+  {en:'Spend',fr:'Dépenser / Passer'},{en:'Spirit',fr:'Esprit / Alcool'},{en:'Spring',fr:'Printemps / Ressort'},
+  {en:'Square',fr:'Place / Carré'},{en:'Stage',fr:'Étape / Scène'},{en:'Standard',fr:'Norme / Standard'},
+  {en:'State',fr:'État'},{en:'Stay',fr:'Séjour'},{en:'Steel',fr:'Acier'},
+  {en:'Stock',fr:'Stock / Actions'},{en:'Stone',fr:'Pierre'},{en:'Story',fr:'Histoire / Étage'},
+  {en:'Strange',fr:'Étrange'},{en:'Stream',fr:'Courant / Cours d\'eau'},{en:'Street',fr:'Rue'},
+  {en:'Strength',fr:'Force'},{en:'Strike',fr:'Grève / Coup'},{en:'Strong',fr:'Fort'},
+  {en:'Struggle',fr:'Lutte'},{en:'Student',fr:'Étudiant'},{en:'Study',fr:'Étude'},
+  {en:'Subject',fr:'Sujet'},{en:'Succeed',fr:'Réussir'},{en:'Suffer',fr:'Souffrir'},
+  {en:'Suggest',fr:'Suggérer'},{en:'Support',fr:'Support / Assistance'},{en:'Sure',fr:'Sûr'},
+  {en:'Surprise',fr:'Surprise'},{en:'System',fr:'Système'},{en:'Table',fr:'Table'},
+  {en:'Take',fr:'Prendre'},{en:'Talk',fr:'Conversation'},{en:'Tax',fr:'Impôt / Taxe'},
+  {en:'Teach',fr:'Enseigner'},{en:'Tell',fr:'Dire'},{en:'Term',fr:'Terme'},
+  {en:'Test',fr:'Test'},{en:'Thing',fr:'Chose'},{en:'Think',fr:'Penser'},
+  {en:'Through',fr:'Par'},{en:'Total',fr:'Total'},{en:'Touch',fr:'Contact / Touche'},
+  {en:'Toward',fr:'Vers'},{en:'Town',fr:'Ville'},{en:'Trade',fr:'Commerce'},
+  {en:'Train',fr:'Train'},{en:'Travel',fr:'Voyage'},{en:'Tree',fr:'Arbre'},
+  {en:'Trouble',fr:'Ennuis'},{en:'True',fr:'Vrai'},{en:'Trust',fr:'Confiance / Trust'},
+  {en:'Turn',fr:'Tour / Tournant'},{en:'Type',fr:'Type'},{en:'Understand',fr:'Comprendre'},
+  {en:'Union',fr:'Union / Syndicat'},{en:'Unite',fr:'Unir'},{en:'University',fr:'Université'},
+  {en:'Valley',fr:'Vallée'},{en:'Value',fr:'Valeur'},{en:'Variety',fr:'Variété'},
+  {en:'Various',fr:'Divers'},{en:'Victory',fr:'Victoire'},{en:'View',fr:'Vue'},
+  {en:'Village',fr:'Village'},{en:'Virtue',fr:'Vertu'},{en:'Visit',fr:'Visite'},
+  {en:'Voice',fr:'Voix'},{en:'Vote',fr:'Vote'},{en:'Wage',fr:'Salaire'},
+  {en:'Wait',fr:'Attendre'},{en:'Walk',fr:'Promenade'},{en:'Wall',fr:'Mur'},
+  {en:'War',fr:'Guerre'},{en:'Watch',fr:'Montre'},{en:'Water',fr:'Eau'},
+  {en:'Wealth',fr:'Richesse / Fortune'},{en:'Week',fr:'Semaine'},{en:'Welcome',fr:'Bienvenue'},
+  {en:'West',fr:'Ouest'},{en:'Wild',fr:'Sauvage'},{en:'Win',fr:'Victoire'},
+  {en:'Wind',fr:'Vent'},{en:'Window',fr:'Fenêtre'},{en:'Winter',fr:'Hiver'},
+  {en:'Wise',fr:'Sage'},{en:'Wonder',fr:'Étonnement'},{en:'Wood',fr:'Bois'},
+  {en:'Word',fr:'Mot'},{en:'Work',fr:'Travail'},{en:'World',fr:'Monde'},
+  {en:'Worth',fr:'Valeur'},{en:'Write',fr:'Écrire'},{en:'Year',fr:'Année'},
+  {en:'Yield',fr:'Rendement'},{en:'Young',fr:'Jeune'},{en:'Youth',fr:'Jeunesse / Jeune'},
+];
+
+/* ═══════════════════════════════════════════════════════
+   STATE
+═══════════════════════════════════════════════════════ */
+let state = {
+  xp: 0,
+  mastered: JSON.parse(localStorage.getItem('mastered') || '{}'),
+  quizScores: JSON.parse(localStorage.getItem('quizScores') || '[]'),
+  streak: parseInt(localStorage.getItem('streak') || '0'),
+  lastStudy: localStorage.getItem('lastStudy') || '',
+  currentCategory: 'business',
+  currentCards: [],
+  currentCardIndex: 0,
+  cardFlipped: false,
+  quizQuestions: [],
+  quizCurrent: 0,
+  quizScore: 0,
+  wordTab: 'all',
+};
+
+function saveState() {
+  localStorage.setItem('mastered', JSON.stringify(state.mastered));
+  localStorage.setItem('quizScores', JSON.stringify(state.quizScores));
+  localStorage.setItem('streak', state.streak);
+  localStorage.setItem('lastStudy', state.lastStudy);
+}
+
+/* ═══════════════════════════════════════════════════════
+   NAVIGATION
+═══════════════════════════════════════════════════════ */
+function goScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('screen-' + id).classList.add('active');
+  if (id === 'dashboard') updateDashboard();
+  if (id === 'flashcards') initFlashcards();
+  if (id === 'quiz') showQuizCatSelect();
+  if (id === 'abbrevs') renderAbbrevs();
+  if (id === 'words-list') renderWordsList();
+  window.scrollTo(0,0);
+}
+
+/* ═══════════════════════════════════════════════════════
+   DASHBOARD
+═══════════════════════════════════════════════════════ */
+function updateDashboard() {
+  const total = BUSINESS_VOC.length + ABBREVS.length + WORDS_1000.length;
+  const masteredCount = Object.keys(state.mastered).filter(k => state.mastered[k]).length;
+  const pct = Math.round(masteredCount / total * 100);
+  
+  document.getElementById('stat-total').innerHTML = `${total}<span> mots</span>`;
+  document.getElementById('stat-mastered').innerHTML = `${masteredCount}<span>/${pct}%</span>`;
+  document.getElementById('prog-mastered').style.width = pct + '%';
+  document.getElementById('mastered-display').textContent = masteredCount;
+  document.getElementById('xp-display').textContent = state.xp;
+  
+  const scores = state.quizScores;
+  if (scores.length > 0) {
+    const avg = Math.round(scores.reduce((a,b) => a+b, 0) / scores.length);
+    const best = Math.max(...scores);
+    document.getElementById('stat-avg').innerHTML = `${avg}<span>%</span>`;
+    document.getElementById('stat-best').textContent = best;
+  }
+  document.getElementById('stat-streak').innerHTML = `${state.streak}<span>j</span>`;
+  
+  // countdown
+  const days = parseInt(localStorage.getItem('studyDays') || '7');
+  document.getElementById('days-left').textContent = days;
+  document.getElementById('days-hero').textContent = days + ' jours';
+  
+  // progress per category
+  const bizMastered = BUSINESS_VOC.filter(w => state.mastered[w.en]).length;
+  document.getElementById('prog-biz').style.width = Math.round(bizMastered / BUSINESS_VOC.length * 100) + '%';
+  const abbrevMastered = ABBREVS.filter(w => state.mastered[w.en]).length;
+  document.getElementById('prog-abbrev').style.width = Math.round(abbrevMastered / ABBREVS.length * 100) + '%';
+  const wordsMastered = WORDS_1000.filter(w => state.mastered[w.en]).length;
+  document.getElementById('prog-words').style.width = Math.round(wordsMastered / WORDS_1000.length * 100) + '%';
+}
+
+/* ═══════════════════════════════════════════════════════
+   FLASHCARDS
+═══════════════════════════════════════════════════════ */
+function getDataForCategory(cat) {
+  if (cat === 'business') return BUSINESS_VOC.map(w => ({...w, cat:'business'}));
+  if (cat === 'abbrev') return ABBREVS.map(w => ({en:w.en, fr:w.fr, unit:w.full, cat:'abbrev'}));
+  if (cat === 'words') return WORDS_1000.map(w => ({...w, unit:'1000 Mots', cat:'words'}));
+  return [...BUSINESS_VOC.map(w=>({...w,cat:'business'})), ...ABBREVS.map(w=>({en:w.en,fr:w.fr,unit:w.full,cat:'abbrev'})), ...WORDS_1000.map(w=>({...w,unit:'1000 Mots',cat:'words'}))];
+}
+
+function setCategory(cat) {
+  state.currentCategory = cat;
+}
+
+function initFlashcards() {
+  const cat = state.currentCategory;
+  const labels = {business:'Business Vocabulary', abbrev:'Abréviations', words:'1000 Mots Fréquents', all:'Tout le Vocabulaire'};
+  state.currentCards = getDataForCategory(cat);
+  state.currentCardIndex = 0;
+  state.cardFlipped = false;
+  
+  document.getElementById('fc-breadcrumb').textContent = 'FLASHCARDS · ' + cat.toUpperCase();
+  document.getElementById('fc-category-title').textContent = labels[cat] || labels.business;
+  document.getElementById('fc-total').textContent = state.currentCards.length;
+  
+  renderCard();
+}
+
+function renderCard() {
+  const cards = state.currentCards;
+  if (!cards.length) return;
+  const idx = state.currentCardIndex;
+  const card = cards[idx];
+  
+  state.cardFlipped = false;
+  document.getElementById('manga-card').classList.remove('flipped');
+  document.getElementById('fc-actions').style.display = 'none';
+  
+  document.getElementById('fc-current').textContent = idx + 1;
+  document.getElementById('fc-word').textContent = card.en.toUpperCase();
+  document.getElementById('fc-translation').textContent = card.fr;
+  document.getElementById('fc-unit-tag').textContent = card.unit || 'VOCAB';
+  document.getElementById('fc-unit-tag2').textContent = card.unit || 'VOCAB';
+  document.getElementById('fc-context').textContent = card.unit || '';
+  
+  const prog = Math.round((idx + 1) / cards.length * 100);
+  document.getElementById('fc-prog').style.width = prog + '%';
+}
+
+function flipCard() {
+  if (state.cardFlipped) return;
+  state.cardFlipped = true;
+  document.getElementById('manga-card').classList.add('flipped');
+  document.getElementById('fc-actions').style.display = 'flex';
+}
+
+function markCard(correct) {
+  const card = state.currentCards[state.currentCardIndex];
+  if (correct) {
+    state.mastered[card.en] = true;
+    state.xp += 10;
+    showXP('+10 XP');
+  } else {
+    state.mastered[card.en] = false;
+  }
+  saveState();
+  updateTopbar();
+  nextCard();
+}
+
+function nextCard() {
+  if (state.currentCardIndex < state.currentCards.length - 1) {
+    state.currentCardIndex++;
+    renderCard();
+  } else {
+    showNotif('🎉 Série terminée !', 'Tu as parcouru toutes les cartes. Recommence pour mémoriser !');
+    state.currentCardIndex = 0;
+    renderCard();
+  }
+}
+
+function prevCard() {
+  if (state.currentCardIndex > 0) {
+    state.currentCardIndex--;
+    renderCard();
+  }
+}
+
+function shuffleCards() {
+  for (let i = state.currentCards.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [state.currentCards[i], state.currentCards[j]] = [state.currentCards[j], state.currentCards[i]];
+  }
+  state.currentCardIndex = 0;
+  renderCard();
+  showNotif('🔀 Cartes mélangées !', 'Nouvelle séquence aléatoire.');
+}
+
+function filterRemaining() {
+  const all = getDataForCategory(state.currentCategory);
+  const remaining = all.filter(w => !state.mastered[w.en]);
+  if (!remaining.length) { showNotif('🏆 Tout maîtrisé !', 'Tu as appris toutes les cartes de cette catégorie !'); return; }
+  state.currentCards = remaining;
+  state.currentCardIndex = 0;
+  document.getElementById('fc-total').textContent = remaining.length;
+  renderCard();
+  showNotif('👁 Non-maîtrisés uniquement', remaining.length + ' cartes restantes.');
+}
+
+function startQuickStudy() {
+  state.currentCategory = 'business';
+  goScreen('flashcards');
+}
+
+/* ═══════════════════════════════════════════════════════
+   QUIZ
+═══════════════════════════════════════════════════════ */
+function showQuizCatSelect() {
+  document.getElementById('quiz-running').style.display = 'none';
+  document.getElementById('quiz-results').style.display = 'none';
+  document.getElementById('quiz-cat-select').style.display = 'block';
+}
+
+function startQuizCat(cat) {
+  document.getElementById('quiz-cat-select').style.display = 'none';
+  document.getElementById('quiz-results').style.display = 'none';
+  document.getElementById('quiz-running').style.display = 'block';
+  
+  const labels = {all:'Toutes catégories', business:'Business Vocab', abbrev:'Abréviations', words:'1000 Mots'};
+  document.getElementById('quiz-cat').textContent = labels[cat];
+  
+  const data = getDataForCategory(cat);
+  const shuffled = [...data].sort(() => Math.random() - 0.5);
+  state.quizQuestions = shuffled.slice(0, 20);
+  state.quizCurrent = 0;
+  state.quizScore = 0;
+  document.getElementById('q-total').textContent = state.quizQuestions.length;
+  renderQuizQuestion();
+}
+
+function startQuiz() {
+  showQuizCatSelect();
+}
+
+function renderQuizQuestion() {
+  const qs = state.quizQuestions;
+  const idx = state.quizCurrent;
+  if (idx >= qs.length) { showQuizResults(); return; }
+  
+  const q = qs[idx];
+  document.getElementById('q-num').textContent = idx + 1;
+  document.getElementById('q-word').textContent = q.en.toUpperCase();
+  document.getElementById('q-type').textContent = 'Traduis en français';
+  document.getElementById('quiz-prog').style.width = Math.round((idx + 1) / qs.length * 100) + '%';
+  
+  // Generate 4 choices
+  const pool = getDataForCategory('all');
+  const wrongs = pool.filter(w => w.fr !== q.fr).sort(() => Math.random() - 0.5).slice(0, 3);
+  const choices = [q, ...wrongs].sort(() => Math.random() - 0.5);
+  
+  const container = document.getElementById('quiz-choices');
+  container.innerHTML = '';
+  const letters = ['A','B','C','D'];
+  choices.forEach((c, i) => {
+    const btn = document.createElement('div');
+    btn.className = 'quiz-choice';
+    btn.innerHTML = `<span class="quiz-choice-letter">${letters[i]}</span>${c.fr}`;
+    btn.onclick = () => selectChoice(btn, c.fr === q.fr, container, q.fr);
+    container.appendChild(btn);
+  });
+}
+
+function selectChoice(btn, isCorrect, container, correctFr) {
+  container.querySelectorAll('.quiz-choice').forEach(b => b.classList.add('disabled'));
+  if (isCorrect) {
+    btn.classList.add('correct');
+    state.quizScore++;
+    state.xp += 15;
+    showXP('+15 XP');
+  } else {
+    btn.classList.add('wrong');
+    // highlight correct
+    container.querySelectorAll('.quiz-choice').forEach(b => {
+      if (b.textContent.includes(correctFr)) b.classList.add('correct');
+    });
+  }
+  setTimeout(() => {
+    state.quizCurrent++;
+    renderQuizQuestion();
+  }, 1200);
+}
+
+function showQuizResults() {
+  document.getElementById('quiz-running').style.display = 'none';
+  document.getElementById('quiz-results').style.display = 'block';
+  
+  const total = state.quizQuestions.length;
+  const score = state.quizScore;
+  const pct = Math.round(score / total * 100);
+  const xpGained = score * 15;
+  
+  document.getElementById('res-score').textContent = score;
+  document.getElementById('res-total').textContent = total;
+  document.getElementById('res-correct').textContent = score;
+  document.getElementById('res-wrong').textContent = total - score;
+  document.getElementById('res-pct').textContent = pct + '%';
+  document.getElementById('res-xp').textContent = '+' + xpGained;
+  
+  let sfx = pct >= 90 ? 'PERFECT!!' : pct >= 70 ? 'GREAT!!' : pct >= 50 ? 'GOOD JOB' : 'KEEP GOING';
+  document.getElementById('res-sfx').textContent = sfx;
+  
+  state.quizScores.push(pct);
+  if (state.quizScores.length > 20) state.quizScores.shift();
+  saveState();
+  updateTopbar();
+}
+
+/* ═══════════════════════════════════════════════════════
+   ABBREVIATIONS TABLE
+═══════════════════════════════════════════════════════ */
+function renderAbbrevs() {
+  const grid = document.getElementById('abrev-grid');
+  grid.innerHTML = ABBREVS.map(a => `
+    <div class="abrev-card">
+      <div class="abrev-en">${a.en}</div>
+      <div class="abrev-info">
+        <div class="abrev-full">${a.full}</div>
+        <div class="abrev-fr">${a.fr}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+/* ═══════════════════════════════════════════════════════
+   WORDS LIST
+═══════════════════════════════════════════════════════ */
+let wordTabFilter = 'all';
+
+function switchWordTab(tab, el) {
+  wordTabFilter = tab;
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  filterWords();
+}
+
+function renderWordsList() {
+  filterWords();
+}
+
+function filterWords() {
+  const query = (document.getElementById('word-search')?.value || '').toLowerCase();
+  let data = [];
+  
+  if (wordTabFilter === 'all' || wordTabFilter === 'business') {
+    data.push(...BUSINESS_VOC.map(w => ({...w, cat:'Business'})));
+  }
+  if (wordTabFilter === 'all' || wordTabFilter === 'words') {
+    data.push(...WORDS_1000.map(w => ({...w, unit:'1000 Mots', cat:'1000 Mots'})));
+  }
+  if (wordTabFilter === 'all' || wordTabFilter === 'abbrev') {
+    data.push(...ABBREVS.map(w => ({en:w.en, fr:w.fr, unit:w.full, cat:'Abréviations'})));
+  }
+  
+  if (query) {
+    data = data.filter(w => w.en.toLowerCase().includes(query) || w.fr.toLowerCase().includes(query));
+  }
+  
+  const tbody = document.getElementById('words-tbody');
+  if (!tbody) return;
+  
+  // Show max 200 for performance
+  const shown = data.slice(0, 200);
+  tbody.innerHTML = shown.map((w, i) => {
+    const isMastered = state.mastered[w.en];
+    return `<tr class="${isMastered ? 'remembered' : ''}">
+      <td class="en">${w.en}</td>
+      <td class="fr">${w.fr}</td>
+      <td class="fr" style="font-size:11px;color:var(--grey)">${w.cat || ''}</td>
+      <td><button class="remember-btn ${isMastered ? 'done' : ''}" onclick="toggleMaster('${w.en.replace(/'/g,"\\'")}', this)">
+        ${isMastered ? '✓ Appris' : '+ Marquer'}
+      </button></td>
+    </tr>`;
+  }).join('');
+  
+  if (data.length > 200) {
+    tbody.innerHTML += `<tr><td colspan="4" style="text-align:center;color:var(--grey);font-size:12px;padding:16px">Affichage limité à 200 résultats — affinez votre recherche</td></tr>`;
+  }
+}
+
+function toggleMaster(key, btn) {
+  state.mastered[key] = !state.mastered[key];
+  if (state.mastered[key]) {
+    btn.textContent = '✓ Appris';
+    btn.classList.add('done');
+    btn.closest('tr').classList.add('remembered');
+    state.xp += 5;
+    showXP('+5 XP');
+  } else {
+    btn.textContent = '+ Marquer';
+    btn.classList.remove('done');
+    btn.closest('tr').classList.remove('remembered');
+  }
+  saveState();
+  updateTopbar();
+}
+
+/* ═══════════════════════════════════════════════════════
+   UI HELPERS
+═══════════════════════════════════════════════════════ */
+function showXP(text) {
+  const el = document.getElementById('xpFlash');
+  el.textContent = text;
+  el.classList.remove('animate');
+  void el.offsetWidth;
+  el.classList.add('animate');
+}
+
+function showNotif(title, body) {
+  document.getElementById('notif-title').textContent = title;
+  document.getElementById('notif-body').textContent = body;
+  const n = document.getElementById('notif');
+  n.classList.add('show');
+  setTimeout(() => n.classList.remove('show'), 3000);
+}
+
+function updateTopbar() {
+  document.getElementById('xp-display').textContent = state.xp;
+  const masteredCount = Object.keys(state.mastered).filter(k => state.mastered[k]).length;
+  document.getElementById('mastered-display').textContent = masteredCount;
+}
+
+/* ═══════════════════════════════════════════════════════
+   COUNTDOWN INIT
+═══════════════════════════════════════════════════════ */
+function initCountdown() {
+  if (!localStorage.getItem('examDate')) {
+    const d = new Date();
+    d.setDate(d.getDate() + 7);
+    localStorage.setItem('examDate', d.toISOString());
+  }
+  const exam = new Date(localStorage.getItem('examDate'));
+  const now = new Date();
+  const days = Math.max(0, Math.ceil((exam - now) / (1000 * 60 * 60 * 24)));
+  localStorage.setItem('studyDays', days);
+  document.getElementById('days-left').textContent = days;
+  document.getElementById('days-hero').textContent = days + ' jours';
+}
+
+/* ═══════════════════════════════════════════════════════
+   INIT
+═══════════════════════════════════════════════════════ */
+initCountdown();
+updateDashboard();
+</script>
+</body>
+</html>
